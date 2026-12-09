@@ -1,0 +1,2204 @@
+/* ==========================================================================
+   SEARCH & EXPLORE TAB (@Search.png)
+   ========================================================================== */
+.search-header-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.search-header-panel::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, var(--border-brand), transparent 70%);
+  pointer-events: none;
+}
+
+.search-topic-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.search-topic-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.search-pill-btn {
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-pill-btn:hover {
+  background: var(--brand-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-brand);
+}
+
+.search-pill-btn.active {
+  background: var(--grad-primary);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px var(--border-brand);
+}
+
+.search-media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .search-media-grid {
+    gap: 3px;
+  }
+}
+
+.search-grid-cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: rgba(15, 23, 42, 0.55);
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.search-grid-cell img,
+.search-grid-cell video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-grid-cell:hover img,
+.search-grid-cell:hover video {
+  transform: scale(1.05);
+}
+
+.search-cell-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  border-radius: 6px;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.search-cell-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 3;
+}
+
+.search-grid-cell:hover .search-cell-hover-overlay {
+  opacity: 1;
+}
+
+.search-hover-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ==========================================================================
+   REELS SHORT-VIDEO ENGINE (TikTok-Style Experience)
+   ========================================================================== */
+.tiktok-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 610px;
+  padding: 0 0.5rem 0.35rem;
+  z-index: 20;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#viewReels.comments-open .tiktok-top-bar {
+  max-width: 980px;
+}
+
+.tiktok-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.tiktok-tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.tiktok-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tiktok-tab-btn.active {
+  color: #ffffff;
+  font-weight: 800;
+  background: var(--grad-primary);
+  box-shadow: 0 4px 14px var(--border-brand);
+}
+
+.tiktok-tab-divider {
+  display: none;
+}
+
+/* In-Frame Top Overlay Controls (Sound/Volume on Top-Left, 3-Dots Menu on Top-Right) */
+.reel-top-controls {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.reel-sound-control,
+.reel-more-wrapper {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.reel-sound-control {
+  background: rgba(18, 22, 33, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 2px;
+  height: 38px;
+  box-sizing: border-box;
+  transition: background 0.22s ease, border-color 0.22s ease, padding 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+}
+
+.reel-sound-control:hover,
+.reel-sound-control:focus-within {
+  background: rgba(15, 19, 30, 0.88);
+  border-color: rgba(255, 255, 255, 0.28);
+  padding-right: 13px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.52);
+}
+
+.reel-frame-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.reel-frame-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.reel-frame-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.reel-sound-btn.is-muted {
+  color: #fb7185;
+}
+
+.reel-more-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(18, 22, 33, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+}
+
+.reel-more-btn:hover,
+.reel-more-btn.open {
+  background: rgba(15, 19, 30, 0.9);
+  border-color: var(--border-brand);
+  transform: scale(1.06);
+}
+
+/* TikTok / YouTube style expanding volume bar with live filled progress track */
+.reel-volume-slider-wrap {
+  width: 0;
+  height: 24px;
+  opacity: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease, margin-left 0.2s ease;
+  margin-left: 0;
+}
+
+.reel-sound-control:hover .reel-volume-slider-wrap,
+.reel-sound-control:focus-within .reel-volume-slider-wrap {
+  width: 88px;
+  opacity: 1;
+  margin-left: 4px;
+}
+
+.reel-volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 84px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    #ffffff var(--vol-pct, 100%),
+    rgba(255, 255, 255, 0.26) var(--vol-pct, 100%),
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+  transition: height 0.15s ease;
+}
+
+.reel-volume-slider:hover,
+.reel-volume-slider:active {
+  height: 5px;
+}
+
+.reel-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s ease;
+}
+
+.reel-volume-slider:hover::-webkit-slider-thumb,
+.reel-volume-slider:active::-webkit-slider-thumb {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18), 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+.reel-volume-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.reel-volume-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3-Dots Dropdown Menu inside Video Frame (Top-Right) */
+.reel-more-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 215px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 0.4rem;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 20px var(--border-brand);
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  z-index: 40;
+  animation: popoverSlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reel-more-dropdown.show {
+  display: flex;
+}
+
+.reel-more-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  font-size: 0.83rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.16s ease;
+  text-align: left;
+}
+
+.reel-more-item:hover {
+  background: var(--brand-subtle);
+}
+
+.reel-more-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.reel-switch-pill {
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  position: relative;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.reel-switch-pill::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.reel-switch-pill.on {
+  background: #10b981;
+}
+
+.reel-switch-pill.on::after {
+  transform: translateX(15px);
+}
+
+.reels-stage-wrapper {
+  --reel-avail-h: clamp(440px, calc(100vh - 3.65rem), 960px);
+  --reel-avail-w: min(540px, calc(100vw - 330px));
+  --reel-width: min(var(--reel-avail-w), calc(var(--reel-avail-h) * 9 / 16));
+  --reel-height: calc(var(--reel-width) * 16 / 9);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 610px;
+  width: 100%;
+  justify-content: center;
+  transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), gap 0.32s ease;
+}
+
+.reels-stage-wrapper.with-comments {
+  --reel-avail-w: min(520px, calc((100vw - 350px) * 0.55));
+  max-width: 980px;
+  gap: 0.375rem;
+}
+
+.reels-stage-wrapper.with-comments .reels-nav-controls {
+  margin-left: 0.2rem;
+}
+
+.reels-deck {
+  order: 1;
+  width: var(--reel-width);
+  height: var(--reel-height);
+  aspect-ratio: 9 / 16;
+  container-type: size;
+  container-name: reel-frame;
+  background: #000;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 35px var(--border-brand);
+  border: 1px solid var(--border-highlight);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .tiktok-top-bar {
+    padding: 0.25rem 0.4rem 0.45rem;
+  }
+  .tiktok-tab-btn {
+    font-size: 0.88rem;
+  }
+  .reels-deck {
+    border-radius: 16px;
+  }
+  .reels-stage-wrapper {
+    gap: 0;
+  }
+  .reels-nav-controls {
+    display: none !important;
+  }
+}
+
+@media (max-width: 460px) {
+  .tiktok-chip-btn .chip-label {
+    display: none;
+  }
+  .tiktok-chip-btn {
+    padding: 0.35rem 0.5rem;
+  }
+}
+
+.reel-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.reel-card.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Smooth Hardware-Accelerated 3D Vertical Slide Transitions */
+.reel-card.slide-out-up {
+  transform: translateY(-100%) scale(0.96) !important;
+  opacity: 0.35 !important;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease !important;
+  pointer-events: none;
+}
+
+.reel-card.slide-out-down {
+  transform: translateY(100%) scale(0.96) !important;
+  opacity: 0.35 !important;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease !important;
+  pointer-events: none;
+}
+
+.reel-card.incoming-from-bottom {
+  transform: translateY(100%) scale(0.96);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.reel-card.incoming-from-top {
+  transform: translateY(-100%) scale(0.96);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.reel-card.sliding-in {
+  transform: translateY(0) scale(1) !important;
+  opacity: 1 !important;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease !important;
+  pointer-events: auto;
+}
+
+.reel-media-viewport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  cursor: pointer;
+}
+
+.reel-media-viewport video,
+.reel-media-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+}
+
+.reel-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 25%, transparent 55%, rgba(0,0,0,0.88) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Play/Pause Central Pulse Icon */
+.reel-center-play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+}
+
+.reel-center-play-badge.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* TikTok Heart Burst Animation */
+@keyframes tiktokHeartPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3) rotate(-15deg);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1) rotate(10deg);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate(-50%, -90px) scale(1.15) rotate(-5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140px) scale(0.85) rotate(0deg);
+  }
+}
+
+.tiktok-heart-burst {
+  position: absolute;
+  pointer-events: none;
+  z-index: 50;
+  animation: tiktokHeartPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  filter: drop-shadow(0 6px 16px rgba(244, 63, 94, 0.7));
+}
+
+.tiktok-heart-burst svg {
+  width: 74px;
+  height: 74px;
+  fill: url(#heartGradient);
+}
+
+/* Sound Toggle Button (Top Right of Reel) */
+.reel-sound-toggle-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.18s ease;
+}
+
+.reel-sound-toggle-btn:hover {
+  transform: scale(1.1);
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Bottom Overlay Info (Author, Follow, Caption, Music Ticker) */
+.reel-info-overlay {
+  position: relative;
+  z-index: 5;
+  padding: 1rem 4.5rem 1rem 1rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.reel-author-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.reel-author-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-coral);
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.reel-author-name {
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fff;
+}
+
+.reel-verified-badge {
+  color: #38bdf8;
+  display: inline-flex;
+}
+
+.reel-follow-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.reel-follow-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.reel-follow-btn.following {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.reel-caption-text {
+  font-size: 0.86rem;
+  line-height: 1.42;
+  word-break: break-word;
+  max-height: 4.2em;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.reel-caption-text.expanded {
+  max-height: 15em;
+  overflow-y: auto;
+}
+
+.reel-caption-tag {
+  color: #38bdf8;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 0.25rem;
+}
+
+.reel-caption-tag:hover {
+  text-decoration: underline;
+}
+
+.reel-caption-more-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0 0.3rem;
+}
+
+/* Audio Marquee Ticker */
+.reel-audio-ticker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 85%;
+  overflow: hidden;
+}
+
+.reel-marquee-viewport {
+  overflow: hidden;
+  white-space: nowrap;
+  flex: 1;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.reel-marquee-content {
+  display: inline-flex;
+  gap: 2rem;
+  animation: marqueeScroll 12s linear infinite;
+}
+
+.reel-marquee-content:hover {
+  animation-play-state: paused;
+}
+
+/* Interactive Scrubber / Seek Bar */
+.reel-scrubber-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  z-index: 15;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+}
+
+.reel-scrubber-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  position: relative;
+  transition: height 0.15s ease;
+}
+
+.reel-scrubber-container:hover .reel-scrubber-track {
+  height: 6px;
+}
+
+.reel-scrubber-progress {
+  height: 100%;
+  width: 0%;
+  background: var(--grad-primary);
+  border-radius: 999px;
+  position: relative;
+}
+
+.reel-scrubber-thumb {
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease;
+}
+
+.reel-scrubber-container:hover .reel-scrubber-thumb {
+  transform: translateY(-50%) scale(1);
+}
+
+.reel-scrubber-time-tooltip {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.reel-scrubber-container:hover .reel-scrubber-time-tooltip {
+  opacity: 1;
+}
+
+/* Right-side Action Stack (Creator Avatar with +, Like, Comment, Bookmark, Share, Disc) */
+.reel-actions-stack {
+  position: absolute;
+  right: 10px;
+  bottom: 20px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.reel-action-creator {
+  position: relative;
+  margin-bottom: 0.4rem;
+}
+
+.reel-creator-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  cursor: pointer;
+}
+
+.reel-creator-follow-badge {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand-coral);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 900;
+  box-shadow: 0 2px 6px var(--brand-coral);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reel-creator-follow-badge:hover {
+  transform: translateX(-50%) scale(1.18);
+  background: var(--brand-coral);
+}
+
+.reel-creator-follow-badge.following {
+  background: #10b981;
+  color: #ffffff;
+  font-size: 0.72rem;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.55);
+}
+
+.reel-creator-follow-badge.following:hover {
+  background: #059669;
+  transform: translateX(-50%) scale(1.18);
+}
+
+.reel-action-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+
+.reel-action-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.reel-action-unit:hover .reel-action-circle {
+  transform: scale(1.15);
+  background: var(--border-brand);
+}
+
+.reel-action-unit:active .reel-action-circle {
+  transform: scale(0.92);
+}
+
+.reel-action-unit.liked .reel-action-circle {
+  color: var(--brand-coral);
+  background: rgba(244, 63, 94, 0.24);
+  border-color: rgba(244, 63, 94, 0.58);
+}
+
+.reel-action-unit.liked .reel-action-circle svg {
+  fill: var(--brand-coral);
+  color: var(--brand-coral);
+}
+
+.reel-action-unit.comment-unit.active .reel-action-circle {
+  color: #e9d5ff;
+  background: var(--border-brand);
+  border-color: rgba(255, 122, 102, 0.72);
+  box-shadow: 0 0 14px var(--border-brand);
+}
+
+.reel-action-unit.saved .reel-action-circle {
+  color: #eab308;
+  background: rgba(234, 179, 8, 0.24);
+  border-color: rgba(234, 179, 8, 0.58);
+}
+
+.reel-action-unit.saved .reel-action-circle svg {
+  fill: #eab308;
+  color: #eab308;
+}
+
+.reel-action-unit.share-unit.shared .reel-action-circle {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.24);
+  border-color: rgba(56, 189, 248, 0.58);
+}
+
+.reel-action-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Rotating Music Vinyl Disc with Musical Notes */
+@keyframes spinDisc {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes floatMusicNote {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-25px, -45px) scale(1.2) rotate(-30deg);
+  }
+}
+
+.reel-disc-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  padding: 3px;
+  animation: spinDisc 3.5s linear infinite;
+  box-shadow: 0 0 12px var(--border-brand);
+  cursor: pointer;
+}
+
+.reel-disc-wrapper.paused {
+  animation-play-state: paused;
+}
+
+.reel-disc-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.reel-music-note {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  font-size: 0.9rem;
+  color: var(--brand-primary);
+  pointer-events: none;
+  animation: floatMusicNote 2.4s ease-in-out infinite;
+}
+
+.reel-music-note:nth-child(2) {
+  animation-delay: 1.2s;
+  color: var(--brand-coral);
+}
+
+/* Reels Up / Down Navigation Controls */
+.reels-nav-controls {
+  order: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.reel-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reel-nav-btn:hover:not(:disabled):not(.disabled) {
+  background: var(--grad-primary);
+  color: #fff;
+  transform: scale(1.12);
+  border-color: transparent;
+}
+
+.reel-nav-btn:disabled,
+.reel-nav-btn.disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+/* ==========================================================================
+   TIKTOK SIDE-BY-SIDE COMMENTS DRAWER (DESKTOP) & BOTTOM SHEET (MOBILE)
+   ========================================================================== */
+.tiktok-comments-drawer {
+  order: 2;
+  position: relative;
+  width: clamp(300px, calc((100vw - 360px) * 0.46), 390px);
+  height: var(--reel-height);
+  max-height: var(--reel-height);
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  animation: slideInRightDrawer 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+@keyframes slideInRightDrawer {
+  0% {
+    opacity: 0;
+    transform: translateX(35px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideUpDrawer {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(0); }
+}
+
+/* Container-Relative Proportional Scaling for Overlays Inside Locked 9:16 Video Frame */
+@container reel-frame (max-height: 620px) {
+  .reel-actions-stack {
+    right: 8px;
+    bottom: 14px;
+    gap: 0.52rem;
+  }
+  .reel-action-creator {
+    margin-bottom: 0.25rem;
+  }
+  .reel-creator-avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .reel-creator-follow-badge {
+    width: 18px;
+    height: 18px;
+    font-size: 0.75rem;
+  }
+  .reel-action-circle {
+    width: 35px;
+    height: 35px;
+  }
+  .reel-action-circle svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .reel-action-count {
+    font-size: 0.66rem;
+  }
+  .reel-disc-wrapper {
+    width: 33px;
+    height: 33px;
+  }
+  .reel-info-overlay {
+    padding: 0.75rem 3.35rem 0.75rem 0.75rem;
+    gap: 0.35rem;
+  }
+  .reel-author-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .reel-author-name {
+    font-size: 0.86rem;
+  }
+  .reel-follow-btn {
+    font-size: 0.7rem;
+    padding: 0.16rem 0.52rem;
+  }
+  .reel-caption-text {
+    font-size: 0.78rem;
+    max-height: 2.85em;
+  }
+  .reel-audio-ticker {
+    font-size: 0.72rem;
+  }
+}
+
+@container reel-frame (max-height: 480px) {
+  .reel-actions-stack {
+    right: 6px;
+    bottom: 10px;
+    gap: 0.32rem;
+  }
+  .reel-action-creator {
+    margin-bottom: 0.15rem;
+  }
+  .reel-creator-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .reel-action-circle {
+    width: 30px;
+    height: 30px;
+  }
+  .reel-action-circle svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  .reel-action-count {
+    font-size: 0.62rem;
+  }
+  .reel-disc-wrapper {
+    width: 28px;
+    height: 28px;
+  }
+  .reel-info-overlay {
+    padding: 0.55rem 2.8rem 0.55rem 0.65rem;
+    gap: 0.25rem;
+  }
+  .reel-author-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .reel-author-name {
+    font-size: 0.8rem;
+  }
+  .reel-caption-text {
+    font-size: 0.72rem;
+    max-height: 2.6em;
+  }
+}
+
+/* Compact Desktop & Tablet (768px - 1159px): Left sidebar is 80px */
+@media (min-width: 768px) and (max-width: 1159px) {
+  #viewReels.comments-open .tiktok-top-bar {
+    max-width: 100%;
+  }
+
+  .reels-stage-wrapper {
+    --reel-avail-h: clamp(420px, calc(100vh - 3.65rem), 920px);
+    --reel-avail-w: min(520px, calc(100vw - 170px));
+    max-width: 585px;
+  }
+
+  .main-content.has-back-btn .reels-stage-wrapper {
+    --reel-avail-w: min(520px, calc(100vw - 222px));
+  }
+
+  .reels-stage-wrapper.with-comments {
+    --reel-avail-w: clamp(280px, calc((100vw - 180px) * 0.53), 475px);
+    max-width: 100%;
+    gap: 0.35rem;
+  }
+
+  .main-content.has-back-btn .reels-stage-wrapper.with-comments {
+    --reel-avail-w: clamp(250px, calc((100vw - 232px) * 0.53), 475px);
+  }
+
+  .reels-stage-wrapper.with-comments .tiktok-comments-drawer {
+    width: clamp(265px, calc((100vw - 180px) * 0.47), 380px);
+    height: var(--reel-height);
+    max-height: var(--reel-height);
+  }
+
+  .main-content.has-back-btn .reels-stage-wrapper.with-comments .tiktok-comments-drawer {
+    width: clamp(245px, calc((100vw - 232px) * 0.47), 380px);
+  }
+
+  .reels-stage-wrapper.with-comments .reel-nav-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 850px) {
+  .reels-stage-wrapper.with-comments .reels-nav-controls {
+    display: none;
+  }
+
+  .reels-stage-wrapper.with-comments {
+    --reel-avail-w: clamp(265px, calc((100vw - 140px) * 0.53), 400px);
+  }
+
+  .main-content.has-back-btn .reels-stage-wrapper.with-comments {
+    --reel-avail-w: clamp(238px, calc((100vw - 192px) * 0.53), 400px);
+  }
+
+  .reels-stage-wrapper.with-comments .tiktok-comments-drawer {
+    width: clamp(255px, calc((100vw - 140px) * 0.47), 350px);
+    height: var(--reel-height);
+    max-height: var(--reel-height);
+  }
+
+  .main-content.has-back-btn .reels-stage-wrapper.with-comments .tiktok-comments-drawer {
+    width: clamp(232px, calc((100vw - 192px) * 0.47), 350px);
+  }
+}
+
+/* Mobile (< 768px): Locked 9:16 Video Frame + Bottom Sheet Comments */
+@media (max-width: 767px) {
+  .tiktok-top-bar,
+  #viewReels.comments-open .tiktok-top-bar {
+    max-width: 540px;
+    padding: 0.15rem 0.4rem 0.4rem;
+  }
+
+  .reels-stage-wrapper,
+  .reels-stage-wrapper.with-comments {
+    --reel-avail-h: clamp(380px, calc(100vh - 9.75rem), 780px);
+    --reel-avail-w: min(465px, calc(100vw - 74px));
+    max-width: 540px;
+    gap: 0.45rem;
+  }
+
+  .main-content.has-back-btn .reels-stage-wrapper,
+  .main-content.has-back-btn .reels-stage-wrapper.with-comments {
+    --reel-avail-w: min(465px, calc(100vw - 118px));
+  }
+
+  .tiktok-comments-drawer {
+    position: fixed !important;
+    bottom: 60px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 62vh !important;
+    max-height: calc(100vh - 125px) !important;
+    border-radius: 22px 22px 0 0 !important;
+    z-index: 350 !important;
+    animation: slideUpDrawer 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+}
+
+@media (max-width: 600px) {
+  .reels-stage-wrapper,
+  .reels-stage-wrapper.with-comments {
+    --reel-avail-w: min(465px, calc(100vw - 20px));
+    gap: 0;
+  }
+
+  .main-content.has-back-btn .reels-stage-wrapper,
+  .main-content.has-back-btn .reels-stage-wrapper.with-comments {
+    --reel-avail-w: min(465px, calc(100vw - 64px));
+  }
+}
+
+/* Comments Header */
+.tiktok-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.tiktok-drawer-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tiktok-drawer-count {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tiktok-drawer-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  transition: all 0.18s ease;
+  line-height: 1;
+}
+
+.tiktok-drawer-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+/* Comments Body List */
+.tiktok-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Individual Comment Item (Matching Image 3) */
+.tiktok-comment-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.25rem 0;
+}
+
+.tiktok-comment-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tiktok-comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tiktok-comment-user {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 0.18rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tiktok-comment-text {
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.tiktok-comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.tiktok-comment-time {
+  color: var(--text-muted);
+}
+
+.tiktok-comment-reply-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.tiktok-comment-reply-btn:hover {
+  color: var(--brand-primary);
+}
+
+/* Comment Heart Like Button */
+.tiktok-comment-heart-btn {
+  background: none;
+  border: none;
+  padding: 0.2rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.tiktok-comment-heart-btn:hover {
+  transform: scale(1.18);
+  color: var(--brand-coral);
+}
+
+.tiktok-comment-heart-btn.liked {
+  color: var(--brand-coral);
+}
+
+.tiktok-comment-heart-btn.liked .comment-heart-icon {
+  fill: var(--brand-coral);
+  color: var(--brand-coral);
+}
+
+.comment-heart-count {
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+/* Quick Emojis Row */
+.tiktok-quick-emojis {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.tiktok-quick-emojis .emoji-chip {
+  cursor: pointer;
+  font-size: 1.15rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: 8px;
+  transition: transform 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.tiktok-quick-emojis .emoji-chip:hover {
+  transform: scale(1.28);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Comments Input Row */
+.tiktok-drawer-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.15rem 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.tiktok-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  color: #fff;
+  font-size: 0.86rem;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.tiktok-input:focus {
+  border-color: var(--brand-primary);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tiktok-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 4px 12px var(--border-brand);
+}
+
+.tiktok-send-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px var(--border-brand);
+}
+
+/* Light Mode Overrides for Comments Drawer */
+[data-theme="light"] .tiktok-comments-drawer {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .tiktok-drawer-header {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .tiktok-drawer-title {
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .tiktok-drawer-close {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .tiktok-drawer-close:hover {
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .tiktok-comment-user {
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .tiktok-comment-text {
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .tiktok-quick-emojis {
+  border-top-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .tiktok-quick-emojis .emoji-chip:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .tiktok-drawer-input-row {
+  border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .tiktok-input {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .tiktok-input:focus {
+  border-color: var(--brand-primary);
+  background: #fff;
+}
+
+
+/* ==========================================================================
+   UNIVERSAL SEARCH & EXPLORE (Facebook / Instagram / TikTok / Threads Style)
+   ========================================================================== */
+.search-autocomplete-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: 430px;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-brand);
+  border-radius: 18px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  padding: 0.65rem;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+[data-theme="light"] .search-autocomplete-dropdown {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: var(--border-brand);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+}
+
+.search-ac-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.65rem 0.25rem;
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.search-ac-clear-btn {
+  background: none;
+  border: none;
+  color: var(--brand-primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.search-ac-clear-btn:hover {
+  background: var(--brand-subtle);
+}
+
+.search-ac-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.52rem 0.7rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.search-ac-item:hover {
+  background: var(--brand-subtle);
+}
+
+.search-ac-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.search-ac-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-subtle);
+  border: 1px solid var(--border-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.search-ac-text-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.search-ac-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-ac-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-ac-remove-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+}
+
+.search-ac-remove-btn:hover {
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+}
+
+/* Recent Searches Bar */
+.search-recent-section {
+  max-width: 620px;
+  margin: 0 auto 0.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.search-recent-chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.search-recent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem 0.3rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.search-recent-chip:hover {
+  background: var(--brand-subtle);
+  border-color: var(--border-brand);
+  color: var(--text-primary);
+}
+
+.search-recent-chip-del {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.search-recent-chip-del:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #f87171;
+}
+
+/* Trending Hashtags & Topics Strip */
+.search-trending-bar {
+  max-width: 680px;
+  margin: 0 auto 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.search-trending-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  margin-right: 0.2rem;
+}
+
+.search-trending-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: var(--brand-subtle);
+  border: 1px solid var(--border-brand);
+  color: var(--text-primary);
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.search-trending-chip:hover,
+.search-trending-chip.active {
+  background: var(--grad-primary);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px var(--border-brand);
+  transform: translateY(-1px);
+}
+
+.search-trending-chip-count {
+  font-size: 0.69rem;
+  opacity: 0.78;
+  font-weight: 600;
+}
+
+/* Search Results Summary & Sort Toolbar */
+.search-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+}
+
+.search-toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.search-sort-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.search-sort-pill {
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.search-sort-pill:hover {
+  border-color: var(--border-brand);
+  color: var(--text-primary);
+}
+
+.search-sort-pill.active {
+  background: var(--border-brand);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+[data-theme="light"] .search-sort-pill.active {
+  background: var(--brand-subtle);
+  color: #7e22ce;
+}
+
+/* Hashtags Discovery Grid */
+.search-hashtags-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.85rem;
+}
+
+.search-hashtag-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.05rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.search-hashtag-card:hover {
+  background: var(--surface-elevated);
+  border-color: var(--border-brand);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.search-hashtag-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--border-brand);
+  border: 1px solid var(--border-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+/* User Cards */
+.search-users-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.search-users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+
+.search-user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.search-user-card:hover {
+  background: var(--surface-elevated);
+  border-color: var(--border-brand);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.search-user-card .avatar-ring {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.search-user-card .avatar-img {
+  width: 44px;
+  height: 44px;
+}
+
+.search-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-user-name {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-user-handle {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-user-meta {
+  font-size: 0.72rem;
+  color: var(--brand-primary);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.search-user-bio {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.search-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.search-user-action-btn {
+  padding: 0.38rem 0.85rem;
+  font-size: 0.77rem;
+  font-weight: 700;
+  border-radius: 999px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  background: var(--grad-primary);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.search-user-action-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px var(--border-brand);
+}
+
+.search-user-action-btn.following,
+.search-user-action-btn.self {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: var(--border-glass);
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+
+.search-user-action-btn.following:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}
+
+.search-user-msg-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.search-user-msg-btn:hover {
+  background: var(--brand-subtle);
+  border-color: var(--border-brand);
+  color: var(--brand-primary);
+}
+
+/* Media Tile Bottom Info Bar */
+.search-tile-bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.4rem 0.65rem 0.55rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.38) 60%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  z-index: 2;
+}
+
+.search-tile-author {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.search-tile-author:hover {
+  text-decoration: underline;
+}
+
+
