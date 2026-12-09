@@ -1,0 +1,53 @@
+# OS Files
+**/.DS_Store
+.DS_Store
+Thumbs.db
+
+# Visual Studio & MSBuild
+[Bb]in/
+[Oo]bj/
+**/bin/
+**/obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.cache
+
+# Secrets & Configuration (DevSecOps Zero-Trust)
+**/config.json
+!**/config.example.json
+.env
+.env.*
+*.key
+*.pem
+*.secret
+.jwt-secret.key
+
+# Uploads & Media
+media/uploads/
+**/media/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Node modules
+node_modules/
+**/node_modules/
+
+# Local tooling & debug artifacts
+.claude/settings.local.json
+.playwright-mcp/
+
+# Backup files
+*.backup
