@@ -109,6 +109,5 @@ Dự án không dùng npm, bundler, linter hay bộ kiểm thử tự động ch
 
 ## Kỹ năng chuyên biệt của dự án (Project Skills)
 Tham khảo các tài liệu kỹ năng sau khi chỉnh sửa từng phân hệ cụ thể:
-- [`.claude/skills/firebase-backend/SKILL.md`](.claude/skills/firebase-backend/SKILL.md) — Các endpoint Firebase, lược đồ dữ liệu RTDB và quy tắc tối ưu hiệu năng.
 - [`.claude/skills/feature-modules/SKILL.md`](.claude/skills/feature-modules/SKILL.md) — Đặc tả chức năng cho Auth, Stories, các chế độ Bảng tin, Cảm xúc & Bình luận 2 cấp, Đồ thị Theo dõi/Chặn, Messenger và Trang cá nhân/Báo cáo.
 - [`.claude/skills/ui-design-system/SKILL.md`](.claude/skills/ui-design-system/SKILL.md) — Bảng màu Youthful Gradient, token bề mặt kính mờ (glassmorphism) và quy ước bố cục 3 cột trong `WebApp/css/`.
