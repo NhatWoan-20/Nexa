@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexa — Mạng xã hội Đa nền tảng</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="css/styles.css?v=20261125b" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-dark">
+  <!-- Dynamic Gradient Mesh -->
+  <div class="bg-mesh">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Modal Mount Point -->
+  <div id="modalContainer"></div>
+
+  <!-- ========================================================================
+       SPLIT-SCREEN YOUTHFUL GRADIENT AUTH EXPERIENCE (LOGIN & SIGNUP)
+       ======================================================================== -->
+  <div id="authScreen" style="display: none;" class="auth-screen-backdrop">
+    <div class="auth-split-shell">
+
+      <!-- Left Showcase Hero Panel (Linear Gradient Mesh) -->
+      <div class="auth-hero-panel">
+        <div style="position: relative; z-index: 2;">
+          <div class="auth-hero-badge">
+            <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+            <span>Mạng xã hội đa phương tiện · Nexa</span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.9rem; margin-top: 1.4rem;">
+            <div class="nexa-logo-badge" style="width: 56px; height: 56px; border-radius: 16px; background: #ffffff; box-shadow: 0 8px 32px rgba(82, 59, 224, 0.25); display: flex; align-items: center; justify-content: center; padding: 6px;">
+              <img src="logo.png" alt="Nexa" style="width: 100%; height: 100%; object-fit: contain;" />
+            </div>
+            <div>
+              <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: #ffffff;">Nexa</h1>
+              <span style="font-size: 0.88rem; color: #94a3b8; font-weight: 500;">Kết nối và sẻ chia những khoảnh khắc chân thực</span>
+            </div>
+          </div>
+
+          <p style="margin-top: 1.15rem; font-size: 0.94rem; line-height: 1.6; color: #cbd5e1;">
+            Không gian chia sẻ hình ảnh, tin 24h, video ngắn Reels và trò chuyện thời gian thực cùng bạn bè trên giao diện hiện đại, mượt mà và an toàn.
+          </p>
+
+          <!-- Feature Highlights -->
+          <div class="auth-feature-grid">
+            <div class="auth-feature-pill">
+              <i data-lucide="image" style="width: 20px; height: 20px; color: #523BE0; flex-shrink: 0;"></i>
+              <div>
+                <div style="font-weight: 600; color: #f8fafc;">Bảng tin &amp; Tin 24h</div>
+                <div style="font-size: 0.73rem; color: #94a3b8;">Chia sẻ khoảnh khắc trong ngày</div>
+              </div>
+            </div>
+            <div class="auth-feature-pill">
+              <i data-lucide="play-circle" style="width: 20px; height: 20px; color: #38bdf8; flex-shrink: 0;"></i>
+              <div>
+                <div style="font-weight: 600; color: #f8fafc;">Video ngắn Reels</div>
+                <div style="font-size: 0.73rem; color: #94a3b8;">Khám phá xu hướng mới mỗi ngày</div>
+              </div>
+            </div>
+            <div class="auth-feature-pill">
+              <i data-lucide="message-circle" style="width: 20px; height: 20px; color: #6EE7CF; flex-shrink: 0;"></i>
+              <div>
+                <div style="font-weight: 600; color: #f8fafc;">Trò chuyện trực tuyến</div>
+                <div style="font-size: 0.73rem; color: #94a3b8;">Nhắn tin thời gian thực tức thì</div>
+              </div>
+            </div>
+            <div class="auth-feature-pill">
+              <i data-lucide="shield-check" style="width: 20px; height: 20px; color: #34d399; flex-shrink: 0;"></i>
+              <div>
+                <div style="font-weight: 600; color: #f8fafc;">Bảo mật &amp; Riêng tư</div>
+                <div style="font-size: 0.73rem; color: #94a3b8;">Dữ liệu cá nhân luôn được bảo vệ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Click Instant Demo Accounts for Testing -->
+        <div class="auth-demo-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: #94a3b8;">Tài khoản trải nghiệm nhanh:</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button type="button" class="demo-user-chip" data-demo-user="minhanh_design">
+              <span>🎨 Minh Anh (@minhanh_design)</span>
+            </button>
+            <button type="button" class="demo-user-chip" data-demo-user="tuankiet_dev">
+              <span>💻 Tuấn Kiệt (@tuankiet_dev)</span>
+            </button>
+            <button type="button" class="demo-user-chip" data-demo-user="linhchi_photo">
+              <span>📸 Linh Chi (@linhchi_photo)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Auth Form Panel -->
+      <div class="auth-form-panel">
+        <div style="margin-bottom: 1.35rem;">
+          <h2 id="authFormTitle" style="font-size: 1.65rem; font-weight: 800; margin-bottom: 0.3rem;" class="text-gradient">Chào mừng trở lại! 👋</h2>
+          <p id="authFormSubtitle" style="color: var(--text-secondary); font-size: 0.9rem;">Đăng nhập để tiếp tục kết nối cùng bạn bè trên Nexa</p>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="auth-mode-switcher">
+          <button type="button" id="authTabLogin" class="btn-gradient" style="padding: 0.65rem 0.5rem; font-size: 0.88rem; border-radius: 12px; white-space: nowrap;">
+            <i data-lucide="log-in" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+            <span>Đăng nhập</span>
+          </button>
+          <button type="button" id="authTabSignup" class="btn-secondary" style="padding: 0.65rem 0.5rem; font-size: 0.88rem; border-radius: 12px; border: none; white-space: nowrap;">
+            <i data-lucide="user-plus" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+            <span>Đăng ký mới</span>
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div>
+            <label style="display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Tên đăng nhập hoặc Email</label>
+            <input id="loginUsername" type="text" class="input-modern" placeholder="Nhập @username hoặc email (vd: minhanh_design)" required />
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Mật khẩu</label>
+            <div style="position: relative;">
+              <input id="loginPassword" type="password" class="input-modern" placeholder="Nhập mật khẩu của bạn" style="padding-right: 2.8rem;" required />
+              <button type="button" id="toggleLoginPassword" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer;">
+                <i data-lucide="eye" style="width: 18px; height: 18px;"></i>
+              </button>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem;">
+            <span style="color: var(--text-muted);">Mật khẩu demo mặc định: <b>123456</b></span>
+            <a href="#" id="forgotPasswordLink" style="color: #523BE0; text-decoration: none; font-weight: 700;">Quên mật khẩu?</a>
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="btn-gradient" style="width: 100%; margin-top: 0.35rem; padding: 0.88rem; font-size: 0.95rem; white-space: nowrap;">
+            <i data-lucide="sparkles" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+            <span>Đăng nhập vào Nexa</span>
+          </button>
+        </form>
+
+        <!-- SIGNUP FORM (Youthful Gradient Redesign) -->
+        <form id="signupForm" style="display: none; flex-direction: column; gap: 0.85rem;">
+          <div style="padding: 0.65rem 0.95rem; border-radius: 12px; background: linear-gradient(135deg, rgba(6,182,212,0.16), rgba(82,59,224,0.16), rgba(201,78,172,0.16)); border: 1px solid rgba(82,59,224,0.3); font-size: 0.8rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="party-popper" style="width: 16px; height: 16px; color: #D94E7A; flex-shrink: 0;"></i>
+            <span>Tạo tài khoản miễn phí chỉ trong 10 giây với hiệu ứng cá nhân hóa!</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div>
+              <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text-secondary);">Họ và tên hiển thị *</label>
+              <input id="signupFullName" type="text" class="input-modern" placeholder="VD: Nguyễn Minh Anh" required />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text-secondary);">Username (@handle) *</label>
+              <input id="signupUsername" type="text" class="input-modern" placeholder="VD: minhanh_2k" required />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 0.75rem;">
+            <div>
+              <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text-secondary);">Địa chỉ Email *</label>
+              <input id="signupEmail" type="email" class="input-modern" placeholder="name@example.com" required />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text-secondary);">Giới tính</label>
+              <select id="signupGender" class="input-modern" style="cursor: pointer;">
+                <option value="Nữ">Nữ</option>
+                <option value="Nam">Nam</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div>
+              <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text-secondary);">Mật khẩu *</label>
+              <div style="position: relative;">
+                <input id="signupPassword" type="password" class="input-modern" placeholder="Tối thiểu 6 ký tự" style="padding-right: 2.5rem;" required />
+                <button type="button" id="toggleSignupPassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer;">
+                  <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text-secondary);">Xác nhận mật khẩu *</label>
+              <input id="signupConfirmPassword" type="password" class="input-modern" placeholder="Nhập lại mật khẩu" required />
+            </div>
+          </div>
+
+          <button type="submit" id="signupSubmitBtn" class="btn-gradient btn-gradient-cyan" style="width: 100%; margin-top: 0.35rem; padding: 0.88rem 0.65rem; font-size: 0.9rem; white-space: nowrap;">
+            <i data-lucide="rocket" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+            <span>Khởi tạo tài khoản Nexa ngay</span>
+          </button>
+        </form>
+
+        <!-- Quick OAuth Divider -->
+        <div style="display: flex; align-items: center; gap: 1rem; margin: 1.35rem 0 1rem;">
+          <div style="flex: 1; height: 1px; background: var(--border-glass);"></div>
+          <span style="font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Hoặc đăng nhập nhanh</span>
+          <div style="flex: 1; height: 1px; background: var(--border-glass);"></div>
+        </div>
+
+        <button type="button" id="googleLoginBtn" class="btn-secondary" style="width: 100%; padding: 0.78rem;">
+          <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Tiếp tục với tài khoản Google</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN APPLICATION SHELL
+       ======================================================================== -->
+  <div id="mainApp" style="display: none;">
+    <!-- Mobile Top Header (Visible on < 768px) -->
+    <header class="mobile-top-bar">
+      <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <div class="nexa-logo-badge" style="width: 34px; height: 34px; border-radius: 10px; background: #ffffff; box-shadow: 0 4px 16px rgba(82, 59, 224, 0.2); display: flex; align-items: center; justify-content: center; padding: 4px;">
+          <img src="logo.png" alt="Nexa" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <span style="font-size: 1.2rem; font-weight: 800; letter-spacing: -0.45px;" class="text-gradient">Nexa</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <button type="button" id="mobileNotificationsBtn" class="btn-secondary" title="Thông báo" style="position: relative; padding: 0.45rem; border-radius: 50%; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;">
+          <i data-lucide="bell" style="width: 17px; height: 17px;"></i>
+          <span id="mobileUnreadNotiBadge" class="nav-badge" style="position: absolute; top: -2px; right: -2px; display: none; background: var(--grad-warm); color: white; font-size: 0.65rem; font-weight: 800; padding: 1px 5px; border-radius: 999px;"></span>
+        </button>
+        <button type="button" id="mobileThemeToggleBtn" class="btn-secondary" title="Đổi giao diện Sáng / Tối" style="padding: 0.45rem; border-radius: 50%; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;">
+          <i data-lucide="moon" style="width: 16px; height: 16px;"></i>
+        </button>
+        <button type="button" id="mobileQuickLogoutBtn" class="btn-secondary" title="Đăng xuất nhanh" style="padding: 0.42rem 0.75rem; border-radius: 999px; color: #ef4444; border-color: rgba(239,68,68,0.35); font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem;">
+          <i data-lucide="log-out" style="width: 15px; height: 15px;"></i>
+          <span>Đăng xuất</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-layout" id="appLayoutRoot">
+
+      <!-- LEFT NAVIGATION RAIL -->
+      <aside class="left-sidebar" id="leftSidebar" style="display: flex; flex-direction: column; gap: 1.25rem; height: calc(100vh - 2.5rem); position: sticky; top: 1.25rem;">
+        <!-- Logo & Collapse/Expand Button -->
+        <div class="sidebar-header-row" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0.4rem;">
+          <div class="sidebar-brand-wrap" style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+            <div class="nexa-logo-badge" style="width: 42px; height: 42px; border-radius: 12px; background: #ffffff; box-shadow: 0 6px 20px rgba(82, 59, 224, 0.22); display: flex; align-items: center; justify-content: center; padding: 5px;">
+              <img src="logo.png" alt="Nexa" style="width: 100%; height: 100%; object-fit: contain;" />
+            </div>
+            <div class="sidebar-brand-text" style="min-width: 0;">
+              <h1 style="font-size: 1.4rem; font-weight: 800; letter-spacing: -0.55px; line-height: 1.08;" class="text-gradient">Nexa</h1>
+              <span style="font-size: 0.65rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px;">Social Universe</span>
+            </div>
+          </div>
+          <button type="button" id="sidebarCollapseBtn" class="sidebar-toggle-btn" title="Thu gọn / Mở rộng thanh công cụ bên trái">
+            <i data-lucide="panel-left-close" style="width: 18px; height: 18px;"></i>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="sidebar-nav-menu" style="display: flex; flex-direction: column; gap: 0.38rem; flex: 1;">
+          <div class="nav-item active" data-tab="feed" data-tooltip="Trang chủ">
+            <i data-lucide="home" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+            <span class="nav-label">Trang chủ</span>
+          </div>
+          <div class="nav-item" data-tab="search" data-tooltip="Tìm kiếm &amp; Khám phá">
+            <i data-lucide="search" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+            <span class="nav-label">Tìm kiếm</span>
+          </div>
+          <div class="nav-item" data-tab="reels" data-tooltip="Reels">
+            <i data-lucide="clapperboard" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+            <span class="nav-label">Reels</span>
+          </div>
+          <div class="nav-item" data-tab="messages" data-tooltip="Tin nhắn">
+            <i data-lucide="message-circle" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+            <span class="nav-label">Tin nhắn</span>
+            <span id="unreadMessagesBadge" class="nav-badge" style="margin-left: auto; display: none; background: #C94EAC; color: white; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;"></span>
+          </div>
+          <div class="nav-item" id="navNotificationsBtn" data-action="notifications-flyout" data-tooltip="Thông báo">
+            <i data-lucide="bell" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+            <span class="nav-label">Thông báo</span>
+            <span id="unreadNotiBadge" class="nav-badge" style="margin-left: auto; display: none; background: var(--grad-warm); color: white; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;"></span>
+          </div>
+          <div class="nav-item" id="navCreatePostBtn" data-action="create-post" data-tooltip="Tạo bài viết">
+            <i data-lucide="plus-square" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+            <span class="nav-label">Tạo</span>
+          </div>
+          <div class="nav-item" data-tab="profile" data-tooltip="Trang cá nhân">
+            <i data-lucide="user" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+            <span class="nav-label">Trang cá nhân</span>
+          </div>
+          <div class="nav-item" data-tab="settings" data-tooltip="Cài đặt & Hỗ trợ">
+            <i data-lucide="settings" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+            <span class="nav-label">Cài đặt &amp; Hỗ trợ</span>
+          </div>
+        </nav>
+
+        <!-- Quick Post Button -->
+        <button id="quickPostBtn" class="btn-gradient" data-tooltip="Tạo bài viết mới" style="padding: 0.85rem; font-size: 0.92rem;">
+          <i data-lucide="plus-circle" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+          <span class="nav-label">Tạo bài viết mới</span>
+        </button>
+
+        <!-- Current User Pill & Quick Logout Popover Menu -->
+        <div id="userCardContainer" style="position: relative;">
+          <!-- Popover Menu Appears When Clicking Bottom-Left User Box -->
+          <div id="userAccountPopover" class="user-account-popover" style="display: none; flex-direction: column;">
+            <div style="padding: 0.75rem 0.85rem; border-bottom: 1px solid var(--border-glass); display: flex; align-items: center; gap: 0.65rem;">
+              <div class="avatar-ring" style="width: 38px; height: 38px; flex-shrink: 0;">
+                <img id="popoverUserAvatar" src="" class="avatar-img" style="width: 32px; height: 32px;" />
+              </div>
+              <div style="min-width: 0; flex: 1;">
+                <div id="popoverUserName" style="font-weight: 800; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+                <div id="popoverUserHandle" style="font-size: 0.74rem; color: #10b981; font-weight: 600;">● Đang hoạt động</div>
+              </div>
+            </div>
+            <div style="padding: 0.4rem; display: flex; flex-direction: column; gap: 0.2rem;">
+              <button type="button" id="popoverGoProfileBtn" class="popover-menu-item">
+                <i data-lucide="user" style="width: 16px; height: 16px; color: #523BE0;"></i>
+                <span>Trang cá nhân của tôi</span>
+              </button>
+              <button type="button" id="popoverSavedPostsBtn" class="popover-menu-item">
+                <i data-lucide="bookmark" style="width: 16px; height: 16px; color: #C94EAC;"></i>
+                <span>Bài viết đã lưu</span>
+              </button>
+              <button type="button" id="popoverSettingsBtn" class="popover-menu-item">
+                <i data-lucide="settings" style="width: 16px; height: 16px; color: #523BE0;"></i>
+                <span>Cài đặt &amp; Bảo mật</span>
+              </button>
+              <div style="height: 1px; background: var(--border-glass); margin: 0.25rem 0;"></div>
+              <button type="button" id="quickLogoutPopupBtn" class="popover-menu-item popover-logout-btn">
+                <i data-lucide="log-out" style="width: 16px; height: 16px;"></i>
+                <span>Đăng xuất tài khoản</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom-Left User Box -->
+          <div class="glass-card user-pill-card" style="padding: 0.75rem; display: flex; align-items: center; justify-content: space-between; border-radius: var(--radius-lg); gap: 0.5rem;">
+            <div id="navCurrentUserPill" title="Nhấn để mở menu tài khoản & Đăng xuất" style="display: flex; align-items: center; gap: 0.65rem; cursor: pointer; min-width: 0; flex: 1;">
+              <div class="avatar-ring" style="width: 40px; height: 40px; flex-shrink: 0;">
+                <img id="navUserAvatar" src="" class="avatar-img" style="width: 34px; height: 34px;" />
+              </div>
+              <div id="navUserInfoText" class="nav-label" style="min-width: 0; flex: 1;">
+                <div id="navUserName" style="font-weight: 700; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+                <div id="navUserHandle" style="font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+              </div>
+              <i data-lucide="chevron-up" class="nav-label user-pill-chevron" style="width: 15px; height: 15px; color: var(--text-muted); flex-shrink: 0;"></i>
+            </div>
+            <button id="themeToggleBtn" title="Đổi giao diện Sáng / Tối" class="btn-secondary" style="padding: 0.45rem; border-radius: 50%; width: 34px; height: 34px; flex-shrink: 0;">
+              <i data-lucide="moon" style="width: 16px; height: 16px;"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER CONTENT VIEWPORT -->
+      <main class="main-content">
+        <!-- Floating Back Button -->
+        <button type="button" id="centerBackBtn" class="center-back-btn" title="Quay lại" style="display: none;">
+          <i data-lucide="arrow-left" style="width: 22px; height: 22px;"></i>
+        </button>
+
+        <!-- VIEW: FEED -->
+        <div id="viewFeed" class="tab-view" style="display: flex; flex-direction: column; gap: 1.35rem;">
+          <!-- STORIES BAR (Home only) -->
+          <section class="glass-card stories-bar-card">
+            <div id="storiesContainer" class="stories-rail"></div>
+          </section>
+
+          <!-- Feed Filter Tabs & Active Hashtag Filter -->
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+            <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+              <button type="button" class="feed-filter-btn btn-gradient" data-filter="all" style="padding: 0.45rem 1.05rem; font-size: 0.84rem; border-radius: 999px;">Tất cả bài viết</button>
+              <button type="button" class="feed-filter-btn btn-secondary" data-filter="following" style="padding: 0.45rem 1.05rem; font-size: 0.84rem; border-radius: 999px;">Đang theo dõi</button>
+              <button type="button" class="feed-filter-btn btn-secondary" data-filter="trending" style="padding: 0.45rem 1.05rem; font-size: 0.84rem; border-radius: 999px;">Xu hướng 🔥</button>
+              <button type="button" class="feed-filter-btn btn-secondary" data-filter="saved" style="padding: 0.45rem 1.05rem; font-size: 0.84rem; border-radius: 999px;">🔖 Đã lưu</button>
+            </div>
+            <div id="activeHashtagBanner" style="display: none; align-items: center; gap: 0.5rem; background: rgba(82,59,224,0.16); border: 1px solid rgba(82,59,224,0.4); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;">
+              <span>Chủ đề: <b id="activeHashtagLabel" class="text-gradient"></b></span>
+              <button type="button" id="clearHashtagBtn" style="background: none; border: none; color: var(--text-primary); cursor: pointer; font-weight: 800;">✕</button>
+            </div>
+          </div>
+
+          <!-- Feed Posts Stream -->
+          <div id="postsStream" style="display: flex; flex-direction: column; gap: 1.35rem;"></div>
+        </div>
+
+        <!-- VIEW: SEARCH & UNIVERSAL EXPLORE (Matching @Search.png) -->
+        <div id="viewSearch" class="tab-view" style="display: none; flex-direction: column; gap: 1.1rem;">
+          <div class="glass-card search-header-panel" style="padding: 1.15rem 1.35rem;">
+            <!-- Top Search Input Bar -->
+            <div id="searchViewInputWrapper" style="position: relative; max-width: 620px; margin: 0 auto 0.85rem;">
+              <input id="searchViewInput" type="text" class="input-modern" autocomplete="off" placeholder="Tìm kiếm tài khoản, bài viết, Reels hoặc #hashtag..." style="padding-left: 2.8rem; padding-right: 2.6rem; height: 44px; border-radius: 999px; font-size: 0.92rem;" />
+              <i data-lucide="search" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-muted); pointer-events: none;"></i>
+              <button type="button" id="searchViewClearBtn" title="Xóa tìm kiếm" style="display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; background: rgba(148,163,184,0.18); border: none; color: var(--text-secondary); cursor: pointer; font-size: 0.8rem; align-items: center; justify-content: center;">✕</button>
+            </div>
+
+            <!-- Recent Searches Chips Bar (only shown when input is empty and history exists) -->
+            <div id="searchRecentSection" class="search-recent-section" style="display: none;"></div>
+
+            <!-- Simple 4-Tab Filter Pills -->
+            <div class="search-topic-pills" style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+              <button type="button" class="search-pill-btn active" data-tag="all">✨ Tất cả</button>
+              <button type="button" class="search-pill-btn" data-tag="users">👤 Tài khoản</button>
+              <button type="button" class="search-pill-btn" data-tag="posts">📸 Bài viết</button>
+              <button type="button" class="search-pill-btn" data-tag="reels">🎬 Reels</button>
+            </div>
+          </div>
+
+          <!-- Matching Users Container -->
+          <div id="searchUsersContainer" style="display: none;"></div>
+
+          <!-- Explore & Search Media Grid -->
+          <div id="searchMediaGrid" class="search-media-grid"></div>
+        </div>
+
+        <!-- VIEW: REELS (TikTok-Style Vertical Video Experience) -->
+        <div id="viewReels" class="tab-view" style="display: none; flex-direction: column; align-items: center; justify-content: flex-start; min-height: calc(100vh - 5rem); padding: 0.5rem 0;">
+          <!-- TikTok Top Sub-header Navigation -->
+          <div class="tiktok-top-bar" id="tiktokTopBar">
+            <div class="tiktok-tabs">
+              <button type="button" class="tiktok-tab-btn" data-feed="following" id="reelsTabFollowing">Đang theo dõi</button>
+              <span class="tiktok-tab-divider">|</span>
+              <button type="button" class="tiktok-tab-btn active" data-feed="foryou" id="reelsTabForYou">Dành cho bạn</button>
+            </div>
+          </div>
+
+          <!-- SVG Heart Gradient Definition -->
+          <svg width="0" height="0" style="position: absolute; pointer-events: none;">
+            <defs>
+              <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#D94E7A" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="reels-stage-wrapper" id="reelsStageWrapper">
+            <!-- Center Reels Deck -->
+            <div id="reelsDeck" class="reels-deck"></div>
+
+            <!-- Up / Down Quick Nav Buttons -->
+            <div class="reels-nav-controls">
+              <button type="button" id="reelPrevBtn" class="reel-nav-btn" title="Video trước (W / Phím mũi tên lên)">
+                <i data-lucide="chevron-up" style="width: 22px; height: 22px;"></i>
+              </button>
+              <button type="button" id="reelNextBtn" class="reel-nav-btn" title="Video tiếp theo (S / Phím mũi tên xuống)">
+                <i data-lucide="chevron-down" style="width: 22px; height: 22px;"></i>
+              </button>
+            </div>
+
+            <!-- TikTok In-Reel Comments Drawer -->
+            <div id="tiktokCommentsDrawer" class="tiktok-comments-drawer" style="display: none;">
+              <div class="tiktok-drawer-header">
+                <div class="tiktok-drawer-title">
+                  <span id="tiktokDrawerTitleText">Bình luận</span>
+                  <span class="tiktok-drawer-count" id="tiktokDrawerCommentCount">(0)</span>
+                </div>
+                <button type="button" class="tiktok-drawer-close" id="tiktokDrawerCloseBtn" title="Đóng">✕</button>
+              </div>
+              <div class="tiktok-drawer-body" id="tiktokDrawerCommentList"></div>
+              <div class="tiktok-quick-emojis">
+                <span class="emoji-chip" data-emoji="❤️">❤️</span>
+                <span class="emoji-chip" data-emoji="🔥">🔥</span>
+                <span class="emoji-chip" data-emoji="😂">😂</span>
+                <span class="emoji-chip" data-emoji="👏">👏</span>
+                <span class="emoji-chip" data-emoji="🥰">🥰</span>
+                <span class="emoji-chip" data-emoji="✨">✨</span>
+                <span class="emoji-chip" data-emoji="💯">💯</span>
+                <span class="emoji-chip" data-emoji="🌸">🌸</span>
+              </div>
+              <form id="tiktokCommentForm" class="tiktok-drawer-input-row">
+                <input type="text" id="tiktokCommentInput" class="tiktok-input" placeholder="Thêm bình luận..." autocomplete="off" />
+                <button type="submit" class="tiktok-send-btn" id="tiktokSendCommentBtn" title="Gửi bình luận">
+                  <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW: MESSAGES (MESSENGER) -->
+        <div id="viewMessages" class="tab-view" style="display: none; height: calc(100vh - 4rem); min-height: 520px; max-height: calc(100vh - 2.5rem); overflow: hidden; flex-direction: column;">
+          <div class="glass-card chat-split-card" id="chatSplitCard">
+            <!-- Left Pane: Conversation List (Only people with message or call history) -->
+            <div class="chat-conv-pane">
+              <div class="chat-conv-header">
+                <div class="chat-conv-header-top">
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <h2 class="chat-conv-title text-gradient">Tin nhắn</h2>
+                    <span id="chatTotalUnreadPill" class="chat-total-unread-pill" style="display: none;">0</span>
+                  </div>
+                  <button type="button" id="chatNewMessageBtn" class="chat-header-circle-btn" title="Tin nhắn mới">
+                    <i data-lucide="square-pen" style="width: 17px; height: 17px;"></i>
+                  </button>
+                </div>
+
+                <!-- Search input -->
+                <div class="chat-search-box-wrap">
+                  <i data-lucide="search" class="chat-search-box-icon"></i>
+                  <input id="chatSearchInput" type="text" class="input-modern chat-search-box-input" placeholder="Tìm trên Messenger..." autocomplete="off" />
+                  <button type="button" id="chatSearchClearBtn" class="chat-search-clear-btn" style="display: none;" title="Xóa tìm kiếm">
+                    <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+                  </button>
+                </div>
+
+                <!-- Messenger Filter Pills -->
+                <div id="chatFilterTabs" class="chat-filter-tabs">
+                  <button type="button" class="chat-filter-pill active" data-chat-filter="all">Tất cả</button>
+                  <button type="button" class="chat-filter-pill" data-chat-filter="unread">Chưa đọc</button>
+                </div>
+              </div>
+
+              <!-- Quick New Message Picker Panel (Toggled by #chatNewMessageBtn) -->
+              <div id="chatNewMsgPickerPanel" class="chat-new-msg-picker" style="display: none;">
+                <div class="chat-new-msg-picker-head">
+                  <span style="font-weight: 700; font-size: 0.82rem;">Đến: Chọn người nhận mới</span>
+                  <button type="button" id="chatCloseNewMsgPickerBtn" class="chat-picker-close-btn" title="Đóng">
+                    <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+                  </button>
+                </div>
+                <div id="chatNewMsgCandidatesList" class="chat-new-msg-candidates"></div>
+              </div>
+
+              <!-- Conversation List Items -->
+              <div id="chatConversationsList" class="chat-conversations-list"></div>
+            </div>
+
+            <!-- Center Pane: Active Chat Viewport -->
+            <div id="chatViewport" class="chat-active-pane">
+              <div id="chatEmptyState" class="chat-empty-state">
+                <div class="chat-empty-icon-ring">
+                  <i data-lucide="message-circle" style="width: 34px; height: 34px; color: #523BE0;"></i>
+                </div>
+                <h3 style="font-weight: 800; color: var(--text-primary); margin-bottom: 0.35rem; font-size: 1.15rem;">Tin nhắn của bạn</h3>
+                <p style="font-size: 0.88rem; max-width: 340px; margin: 0 auto 1.1rem; line-height: 1.5;">
+                  Chọn một cuộc trò chuyện bên trái hoặc bắt đầu tin nhắn mới để nhắn tin, gửi tin nhắn thoại, gọi thoại và gọi video cùng bạn bè.
+                </p>
+                <button type="button" id="chatEmptyNewMsgBtn" class="btn-gradient" style="padding: 0.6rem 1.25rem; border-radius: 999px; font-size: 0.84rem; font-weight: 700;">
+                  <i data-lucide="square-pen" style="width: 16px; height: 16px;"></i>
+                  <span>Gửi tin nhắn mới</span>
+                </button>
+              </div>
+
+              <div id="chatActiveContainer" style="display: none; flex-direction: column; flex: 1 1 0%; height: 100%; min-height: 0; max-height: 100%; overflow: hidden; position: relative;">
+                <!-- Chat Header -->
+                <div class="chat-active-header">
+                  <div style="display: flex; align-items: center; gap: 0.65rem; min-width: 0;">
+                    <button type="button" id="chatMobileBackBtn" class="btn-secondary chat-mobile-back" title="Quay lại danh sách" style="padding: 0.4rem; border-radius: 10px;">
+                      <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i>
+                    </button>
+                    <div class="chat-active-user-trigger" id="activeChatHeaderUser">
+                      <div class="avatar-ring chat-header-avatar-ring" style="width: 42px; height: 42px; flex-shrink: 0; position: relative;">
+                        <img id="activeChatAvatar" src="" class="avatar-img" style="width: 36px; height: 36px;" />
+                        <span class="chat-user-online-dot"></span>
+                      </div>
+                      <div style="min-width: 0;">
+                        <div id="activeChatName" style="font-weight: 800; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+                        <div id="activeChatHandle" style="font-size: 0.75rem; color: #10b981; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Đang hoạt động</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chat-header-actions">
+                    <button type="button" id="chatAudioCallBtn" class="chat-header-action-btn" title="Bắt đầu cuộc gọi thoại">
+                      <i data-lucide="phone" style="width: 17px; height: 17px;"></i>
+                    </button>
+                    <button type="button" id="chatVideoCallBtn" class="chat-header-action-btn" title="Bắt đầu cuộc gọi video">
+                      <i data-lucide="video" style="width: 17px; height: 17px;"></i>
+                    </button>
+                    <button type="button" id="chatSearchInConvBtn" class="chat-header-action-btn" title="Tìm kiếm tin nhắn trong đoạn chat">
+                      <i data-lucide="search" style="width: 17px; height: 17px;"></i>
+                    </button>
+                    <button type="button" id="chatInfoToggleBtn" class="chat-header-action-btn" title="Thông tin &amp; Tùy chỉnh đoạn chat">
+                      <i data-lucide="info" style="width: 17px; height: 17px;"></i>
+                    </button>
+                    <button type="button" id="chatMinimizeBtn" class="chat-header-action-btn chat-minimize-accent" title="Thu gọn về cửa sổ chat nhanh ở góc phải">
+                      <i data-lucide="minimize-2" style="width: 17px; height: 17px;"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- In-Conversation Message Search Bar -->
+                <div id="chatInConvSearchBar" class="chat-in-conv-search-bar" style="display: none;">
+                  <i data-lucide="search" style="width: 15px; height: 15px; color: var(--text-muted); flex-shrink: 0;"></i>
+                  <input id="chatInConvSearchInput" type="text" class="input-modern" placeholder="Tìm nội dung tin nhắn trong cuộc trò chuyện này..." autocomplete="off" />
+                  <button type="button" id="chatInConvSearchCloseBtn" class="chat-picker-close-btn" title="Đóng tìm kiếm">
+                    <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+                  </button>
+                </div>
+
+                <!-- Telegram / Messenger Pinned Message Banner -->
+                <div id="chatPinnedBanner" class="chat-pinned-banner" style="display: none;">
+                  <div id="chatPinnedBannerJump" class="chat-pinned-banner-main" title="Nhấn để đi tới tin nhắn đã ghim">
+                    <span class="chat-pinned-banner-icon">
+                      <i data-lucide="pin" style="width: 14px; height: 14px;"></i>
+                    </span>
+                    <div class="chat-pinned-banner-text">
+                      <div class="chat-pinned-banner-label">Tin nhắn đã ghim</div>
+                      <div id="chatPinnedBannerSnippet" class="chat-pinned-banner-snippet"></div>
+                    </div>
+                  </div>
+                  <button type="button" id="chatUnpinBannerBtn" class="chat-picker-close-btn" title="Bỏ ghim tin nhắn">
+                    <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+                  </button>
+                </div>
+
+                <!-- Chat Message Stream -->
+                <div id="chatMessagesStream" class="chat-messages-stream"></div>
+
+                <!-- Forward Message Picker Popover -->
+                <div id="chatForwardPopover" class="chat-forward-popover" style="display: none;">
+                  <div class="chat-forward-head">
+                    <div style="display: flex; align-items: center; gap: 0.45rem; font-weight: 800; font-size: 0.86rem;">
+                      <i data-lucide="forward" style="width: 16px; height: 16px; color: #523BE0;"></i>
+                      <span>Chuyển tiếp tin nhắn</span>
+                    </div>
+                    <button type="button" id="chatCloseForwardBtn" class="chat-picker-close-btn" title="Đóng">
+                      <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+                    </button>
+                  </div>
+                  <div id="chatForwardPreview" class="chat-forward-preview"></div>
+                  <div id="chatForwardTargetsList" class="chat-forward-targets"></div>
+                </div>
+
+                <!-- Quoted Reply Banner (Shown when replying to a specific message) -->
+                <div id="chatReplyPreviewBar" class="chat-reply-preview-bar" style="display: none;">
+                  <div class="chat-reply-preview-text">
+                    <div id="chatReplyPreviewTitle" class="chat-reply-preview-title">Đang trả lời</div>
+                    <div id="chatReplyPreviewSnippet" class="chat-reply-preview-snippet"></div>
+                  </div>
+                  <button type="button" id="chatCancelReplyBtn" class="chat-picker-close-btn" title="Hủy trả lời">
+                    <i data-lucide="x" style="width: 15px; height: 15px;"></i>
+                  </button>
+                </div>
+
+                <!-- Voice Recording Banner (Shown while recording a voice note) -->
+                <div id="chatVoiceRecordBar" class="chat-voice-record-bar" style="display: none;">
+                  <div class="chat-voice-rec-status">
+                    <span class="chat-voice-rec-dot"></span>
+                    <span id="chatVoiceRecTimer" style="font-weight: 700; font-size: 0.84rem;">00:00</span>
+                    <div class="chat-voice-rec-waves">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.45rem;">
+                    <button type="button" id="chatCancelVoiceBtn" class="btn-secondary" style="padding: 0.35rem 0.7rem; font-size: 0.76rem; border-radius: 999px;">Hủy</button>
+                    <button type="button" id="chatSendVoiceBtn" class="btn-gradient" style="padding: 0.38rem 0.85rem; font-size: 0.78rem; border-radius: 999px; font-weight: 700;">
+                      <i data-lucide="send" style="width: 14px; height: 14px;"></i>
+                      <span>Gửi thoại</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Interactive Emoji & Sticker Popover -->
+                <div id="chatEmojiPopover" class="chat-emoji-popover" style="display: none;">
+                  <div class="chat-emoji-popover-tabs">
+                    <button type="button" class="chat-emoji-tab active" data-emoji-tab="emojis">😊 Cảm xúc</button>
+                    <button type="button" class="chat-emoji-tab" data-emoji-tab="stickers">✨ Nhãn dán nhanh</button>
+                  </div>
+                  <div id="chatEmojiGrid" class="chat-emoji-grid"></div>
+                  <div id="chatStickerGrid" class="chat-sticker-grid" style="display: none;"></div>
+                </div>
+
+                <!-- Chat Composer Input Box -->
+                <form id="chatSendForm" class="chat-composer-form">
+                  <label class="chat-composer-tool-btn" title="Đính kèm hình ảnh">
+                    <i data-lucide="image" style="width: 18px; height: 18px; color: #523BE0;"></i>
+                    <input id="chatImageInput" type="file" accept="image/*" style="display: none;" />
+                  </label>
+                  <button type="button" id="chatVoiceBtn" class="chat-composer-tool-btn" title="Gửi tin nhắn thoại">
+                    <i data-lucide="mic" style="width: 18px; height: 18px; color: #523BE0;"></i>
+                  </button>
+                  <button type="button" id="chatEmojiBtn" class="chat-composer-tool-btn" title="Chọn biểu tượng cảm xúc &amp; nhãn dán">
+                    <i data-lucide="smile" style="width: 18px; height: 18px; color: #f59e0b;"></i>
+                  </button>
+                  <input id="chatInputText" type="text" class="input-modern chat-composer-input" placeholder="Aa" autocomplete="off" />
+                  <button type="button" id="chatQuickReactionBtn" class="chat-composer-quick-emoji" title="Gửi nhanh biểu tượng cảm xúc">👍</button>
+                  <button type="submit" class="btn-gradient chat-composer-send-btn" title="Gửi tin nhắn">
+                    <i data-lucide="send" style="width: 17px; height: 17px;"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Pane: Collapsible Messenger Conversation Info & Theme Drawer -->
+            <aside id="chatInfoDrawer" class="chat-info-drawer" style="display: none;">
+              <div class="chat-info-profile-head">
+                <div class="avatar-ring" style="width: 72px; height: 72px; margin: 0 auto 0.6rem;">
+                  <img id="chatInfoAvatar" src="" class="avatar-img" style="width: 64px; height: 64px;" />
+                </div>
+                <div id="chatInfoName" style="font-weight: 800; font-size: 1rem;"></div>
+                <div id="chatInfoHandle" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.85rem;"></div>
+                <div class="chat-info-quick-actions">
+                  <button type="button" id="viewActiveChatProfile" class="chat-info-quick-btn">
+                    <span class="chat-info-quick-icon"><i data-lucide="user" style="width: 16px; height: 16px;"></i></span>
+                    <span>Trang cá nhân</span>
+                  </button>
+                  <button type="button" id="chatInfoAudioCallBtn" class="chat-info-quick-btn">
+                    <span class="chat-info-quick-icon"><i data-lucide="phone" style="width: 16px; height: 16px;"></i></span>
+                    <span>Gọi thoại</span>
+                  </button>
+                  <button type="button" id="chatInfoVideoCallBtn" class="chat-info-quick-btn">
+                    <span class="chat-info-quick-icon"><i data-lucide="video" style="width: 16px; height: 16px;"></i></span>
+                    <span>Gọi video</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="chat-info-section">
+                <div class="chat-info-section-title">Chủ đề cuộc trò chuyện</div>
+                <div id="chatThemeSwatches" class="chat-theme-swatches">
+                  <button type="button" class="chat-theme-swatch active" data-theme-id="nexa" title="Nexa tím hồng" style="background: linear-gradient(135deg, #523BE0, #9D4EDD, #D94E7A);"></button>
+                  <button type="button" class="chat-theme-swatch" data-theme-id="messenger" title="Xanh Messenger" style="background: linear-gradient(135deg, #0084ff, #00c6ff);"></button>
+                  <button type="button" class="chat-theme-swatch" data-theme-id="sunset" title="Hoàng hôn" style="background: linear-gradient(135deg, #f97316, #ef4444, #C94EAC);"></button>
+                  <button type="button" class="chat-theme-swatch" data-theme-id="emerald" title="Ngọc lục bảo" style="background: linear-gradient(135deg, #10b981, #34d399);"></button>
+                  <button type="button" class="chat-theme-swatch" data-theme-id="midnight" title="Đêm huyền bí" style="background: linear-gradient(135deg, #4338ca, #7e22ce);"></button>
+                </div>
+              </div>
+
+              <div class="chat-info-section">
+                <div class="chat-info-section-title">Biểu tượng cảm xúc nhanh</div>
+                <div id="chatQuickEmojiSwatches" class="chat-quick-emoji-swatches">
+                  <button type="button" class="chat-quick-emoji-choice active" data-quick-emoji="👍">👍</button>
+                  <button type="button" class="chat-quick-emoji-choice" data-quick-emoji="❤️">❤️</button>
+                  <button type="button" class="chat-quick-emoji-choice" data-quick-emoji="🔥">🔥</button>
+                  <button type="button" class="chat-quick-emoji-choice" data-quick-emoji="😂">😂</button>
+                  <button type="button" class="chat-quick-emoji-choice" data-quick-emoji="🎉">🎉</button>
+                  <button type="button" class="chat-quick-emoji-choice" data-quick-emoji="😍">😍</button>
+                </div>
+              </div>
+
+              <div class="chat-info-section">
+                <div class="chat-info-section-title">File phương tiện đã chia sẻ</div>
+                <div id="chatSharedMediaGrid" class="chat-shared-media-grid"></div>
+              </div>
+
+              <div class="chat-info-section" style="margin-top: auto; border-bottom: none;">
+                <button type="button" id="chatDeleteConvBtn" class="chat-delete-conv-btn">
+                  <i data-lucide="trash-2" style="width: 15px; height: 15px;"></i>
+                  <span>Xóa đoạn chat</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- VIEW: NOTIFICATIONS -->
+        <div id="viewNotifications" class="tab-view" style="display: none; flex-direction: column; gap: 1rem;">
+          <div class="glass-card" style="padding: 1.5rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+              <h2 style="font-size: 1.35rem; font-weight: 800;" class="text-gradient">Thông báo hoạt động</h2>
+              <button type="button" id="markAllNotificationsRead" class="btn-secondary" style="font-size: 0.8rem; padding: 0.45rem 0.9rem;">Đánh dấu đã đọc tất cả</button>
+            </div>
+            <div id="notificationsStream" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+          </div>
+        </div>
+
+        <!-- VIEW: PROFILE -->
+        <div id="viewProfile" class="tab-view" style="display: none; flex-direction: column; gap: 1.35rem;">
+          <div class="glass-card" style="overflow: hidden;">
+            <!-- Cover Gradient Banner -->
+            <div style="height: 175px; background: var(--grad-mesh-hero); background-size: 200% 200%; animation: gradientShift 12s ease infinite; position: relative;">
+              <div style="position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.28), transparent 70%);"></div>
+            </div>
+
+            <!-- Profile Info Row -->
+            <div class="profile-info-body" style="padding: 0 2rem 1.75rem; position: relative;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: -58px; margin-bottom: 1.15rem; flex-wrap: wrap; gap: 1rem;">
+                <div style="position: relative;">
+                  <div class="avatar-ring" style="width: 118px; height: 118px; padding: 4px; box-shadow: var(--shadow-card);">
+                    <img id="profileUserAvatar" src="" class="avatar-img" style="width: 110px; height: 110px;" />
+                  </div>
+                  <label id="profileAvatarUploadLabel" title="Đổi ảnh đại diện" style="position: absolute; bottom: 4px; right: 4px; width: 34px; height: 34px; border-radius: 50%; background: var(--grad-primary); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-glow);">
+                    <i data-lucide="camera" style="width: 16px; height: 16px;"></i>
+                    <input id="profileAvatarInput" type="file" accept="image/*" style="display: none;" />
+                  </label>
+                </div>
+                <div id="profileActionContainer" style="display: flex; gap: 0.65rem; flex-wrap: wrap;"></div>
+              </div>
+
+              <div style="margin-bottom: 0.85rem;">
+                <h2 id="profileDisplayName" style="font-size: 1.5rem; font-weight: 800; margin-bottom: 2px;"></h2>
+                <div id="profileHandle" style="font-size: 0.9rem; color: #523BE0; font-weight: 700;"></div>
+              </div>
+
+              <p id="profileBio" style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 1.15rem; line-height: 1.55;"></p>
+
+              <!-- Profile Badges -->
+              <div id="profileBadges" style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; font-size: 0.82rem; color: var(--text-secondary);"></div>
+
+              <!-- Stats Row (Clickable Followers/Following) -->
+              <div style="display: flex; gap: 2rem; border-top: 1px solid var(--border-glass); padding-top: 1.15rem; flex-wrap: wrap;">
+                <div>
+                  <span id="profilePostCount" style="font-size: 1.18rem; font-weight: 800; color: var(--text-primary);">0</span>
+                  <span style="color: var(--text-muted); font-size: 0.84rem;"> Bài viết</span>
+                </div>
+                <div id="profileFollowerStat" style="cursor: pointer;">
+                  <span id="profileFollowerCount" style="font-size: 1.18rem; font-weight: 800; color: var(--text-primary);">0</span>
+                  <span style="color: var(--text-muted); font-size: 0.84rem;"> Người theo dõi</span>
+                </div>
+                <div id="profileFollowingStat" style="cursor: pointer;">
+                  <span id="profileFollowingCount" style="font-size: 1.18rem; font-weight: 800; color: var(--text-primary);">0</span>
+                  <span style="color: var(--text-muted); font-size: 0.84rem;"> Đang theo dõi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instagram-Style Profile Content Tabs (Posts vs Saved) -->
+          <div id="profileTabsBar" class="glass-card profile-tabs-bar" style="padding: 0.45rem; display: flex; flex-wrap: wrap; gap: 0.5rem; border-radius: 16px;">
+            <button type="button" id="profileTabPostsBtn" class="btn-gradient profile-tab-btn" style="flex: 1 1 160px; padding: 0.6rem 0.85rem; font-size: 0.84rem; border-radius: 12px; white-space: nowrap;">
+              <i data-lucide="grid" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+              <span>Bài viết đã đăng</span>
+            </button>
+            <button type="button" id="profileTabSavedBtn" class="btn-secondary profile-tab-btn" style="flex: 1 1 160px; padding: 0.6rem 0.85rem; font-size: 0.84rem; border-radius: 12px; white-space: nowrap;">
+              <i data-lucide="bookmark" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+              <span>Đã lưu (Bộ sưu tập)</span>
+            </button>
+          </div>
+
+          <!-- User's Posts Feed -->
+          <div id="profilePostsContainer" style="display: flex; flex-direction: column; gap: 1.35rem;"></div>
+        </div>
+
+        <!-- VIEW: SETTINGS, BLOCKED USERS & REPORT -->
+        <div id="viewSettings" class="tab-view" style="display: none; flex-direction: column; gap: 1.35rem;">
+          <!-- Edit Profile Form -->
+          <div class="glass-card" style="padding: 1.5rem;">
+            <h3 style="font-size: 1.18rem; font-weight: 800; margin-bottom: 1.15rem;" class="text-gradient">Chỉnh sửa thông tin cá nhân</h3>
+            <form id="settingsProfileForm" class="settings-grid-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Tên hiển thị</label>
+                <input id="setDisplayName" type="text" class="input-modern" required />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Email liên kết</label>
+                <input id="setEmail" type="email" class="input-modern" />
+              </div>
+              <div class="settings-col-span-2" style="grid-column: span 2;">
+                <label style="display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Tiểu sử (Bio)</label>
+                <textarea id="setBio" class="input-modern" rows="2"></textarea>
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Thành phố</label>
+                <input id="setCity" type="text" class="input-modern" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Quốc gia</label>
+                <input id="setCountry" type="text" class="input-modern" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Giới tính</label>
+                <input id="setGender" type="text" class="input-modern" placeholder="Nam / Nữ / Khác" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Tình trạng mối quan hệ</label>
+                <input id="setRelationship" type="text" class="input-modern" placeholder="Độc thân / Đang hẹn hò..." />
+              </div>
+              <div class="settings-col-span-2" style="grid-column: span 2; display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn-gradient">
+                  <i data-lucide="save" style="width: 16px; height: 16px;"></i>
+                  <span>Lưu thay đổi hồ sơ</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Change Password Card -->
+          <div class="glass-card" style="padding: 1.5rem;">
+            <h3 style="font-size: 1.18rem; font-weight: 800; margin-bottom: 1rem;" class="text-gradient">Bảo mật &amp; Đổi mật khẩu</h3>
+            <form id="changePasswordForm" class="password-grid-form" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.85rem; align-items: end;">
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Mật khẩu mới</label>
+                <input id="newPasswordTxt" type="password" class="input-modern" placeholder="Ít nhất 6 ký tự" required />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-secondary);">Xác nhận mật khẩu mới</label>
+                <input id="confirmNewPasswordTxt" type="password" class="input-modern" placeholder="Nhập lại mật khẩu mới" required />
+              </div>
+              <button type="submit" class="btn-gradient" style="height: 44px;">Cập nhật mật khẩu</button>
+            </form>
+          </div>
+
+          <!-- Blocked Users Management -->
+          <div class="glass-card" style="padding: 1.5rem;">
+            <h3 style="font-size: 1.18rem; font-weight: 800; margin-bottom: 0.4rem;" class="text-gradient">Danh sách người dùng đã chặn</h3>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">Bạn có thể bỏ chặn bất kỳ lúc nào để xem lại bài viết và trò chuyện.</p>
+            <div id="blockedUsersList" style="display: flex; flex-direction: column; gap: 0.65rem;"></div>
+          </div>
+
+          <!-- Send Report Card -->
+          <div class="glass-card" style="padding: 1.5rem;">
+            <h3 style="font-size: 1.18rem; font-weight: 800; margin-bottom: 0.4rem;" class="text-gradient">Báo cáo sự cố &amp; Góp ý</h3>
+            <p style="color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 1rem;">Gửi phản hồi kèm ảnh chụp màn hình trực tiếp lên hệ thống MySQL Media Storage.</p>
+            <form id="submitReportForm" style="display: flex; flex-direction: column; gap: 0.9rem;">
+              <textarea id="reportContent" class="input-modern" rows="3" placeholder="Mô tả chi tiết vấn đề hoặc tính năng bạn muốn đóng góp..." required></textarea>
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+                <label class="btn-secondary" style="font-size: 0.84rem; cursor: pointer;">
+                  <i data-lucide="paperclip" style="width: 16px; height: 16px;"></i>
+                  <span id="reportFileLabel">Đính kèm ảnh minh họa</span>
+                  <input id="reportFileInput" type="file" accept="image/*" style="display: none;" />
+                </label>
+                <button type="submit" class="btn-gradient">Gửi báo cáo</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Logout Button -->
+          <div style="display: flex; justify-content: center; margin: 0.5rem 0 1.5rem;">
+            <button type="button" id="logoutBtn" class="btn-secondary" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.35); padding: 0.8rem 2.2rem;">
+              <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+              <span>Đăng xuất khỏi tài khoản</span>
+            </button>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- RIGHT CONTEXT SIDEBAR (Matching @Home.png) -->
+      <aside class="right-sidebar" style="display: flex; flex-direction: column; gap: 1.25rem; height: calc(100vh - 2.5rem); position: sticky; top: 1.25rem;">
+        <!-- Current User Profile Banner (Instagram Home.png) -->
+        <div class="right-user-switcher" id="rightUserSwitcher" style="display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 0.2rem; cursor: pointer;" title="Xem trang cá nhân của bạn">
+          <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+            <div class="avatar-ring" style="width: 46px; height: 46px; flex-shrink: 0;">
+              <img id="rightUserAvatar" src="" class="avatar-img" style="width: 40px; height: 40px;" />
+            </div>
+            <div style="min-width: 0;">
+              <div id="rightUserName" style="font-weight: 800; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+              <div id="rightUserHandle" style="font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggested Users Card (Gợi ý cho bạn) -->
+        <div class="glass-card" style="padding: 1.2rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.9rem;">
+            <span style="font-weight: 700; font-size: 0.88rem; color: var(--text-secondary);">Gợi ý cho bạn</span>
+            <button type="button" id="refreshSuggestionsBtn" style="background: none; border: none; color: var(--text-primary); font-size: 0.78rem; font-weight: 700; cursor: pointer;">Xem tất cả</button>
+          </div>
+          <div id="suggestionsList" style="display: flex; flex-direction: column; gap: 0.8rem;"></div>
+        </div>
+
+        <!-- Trending Topics Card (Chủ đề thịnh hành) -->
+        <div class="glass-card" style="padding: 1.2rem;">
+          <div style="font-weight: 800; font-size: 0.92rem; margin-bottom: 0.8rem;" class="text-gradient">Chủ đề thịnh hành 🔥</div>
+          <div style="display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.86rem;">
+            <div class="trending-tag-item" data-hashtag="#Nexa">
+              <div style="color: var(--text-muted); font-size: 0.72rem;">Cộng đồng · Thịnh hành</div>
+              <div style="font-weight: 800; color: #FF7A66;">#Nexa</div>
+              <div style="color: var(--text-muted); font-size: 0.72rem;">Nhấn để lọc bài viết</div>
+            </div>
+            <div class="trending-tag-item" data-hashtag="#LapTrinhMang">
+              <div style="color: var(--text-muted); font-size: 0.72rem;">Đời sống sinh viên</div>
+              <div style="font-weight: 800; color: #38bdf8;">#LapTrinhMang</div>
+              <div style="color: var(--text-muted); font-size: 0.72rem;">Nhấn để lọc bài viết</div>
+            </div>
+            <div class="trending-tag-item" data-hashtag="#YouthfulGradient">
+              <div style="color: var(--text-muted); font-size: 0.72rem;">Thiết kế giao diện</div>
+              <div style="font-weight: 800; color: #7FE8D2;">#YouthfulGradient</div>
+              <div style="color: var(--text-muted); font-size: 0.72rem;">Nhấn để lọc bài viết</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Links (Matching Instagram Home.png) -->
+        <div style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.6; padding: 0.2rem 0.4rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; margin-bottom: 0.5rem;">
+            <span>Giới thiệu</span> • <span>Trợ giúp</span> • <span>Báo chí</span> • <span>API</span> • <span>Việc làm</span> • <span>Quyền riêng tư</span> • <span>Điều khoản</span> • <span>Vị trí</span> • <span>Ngôn ngữ</span>
+          </div>
+          <div>© 2026 Nexa · ALL-IN-ONE SOCIAL NETWORK</div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       NOTIFICATIONS FLYOUT DRAWER (Matching @Notification.png)
+       ======================================================================== -->
+  <div id="notificationsFlyoutDrawer" class="notifications-flyout-drawer">
+    <div class="flyout-header">
+      <div>
+        <h2 style="font-size: 1.45rem; font-weight: 800;" class="text-gradient">Thông báo</h2>
+        <span style="font-size: 0.76rem; color: var(--text-muted);">Hoạt động và tương tác của bạn</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <button type="button" id="flyoutMarkAllReadBtn" class="btn-secondary" style="font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 999px;">Đã đọc tất cả</button>
+        <button type="button" id="closeNotificationsFlyoutBtn" class="flyout-close-btn" title="Đóng">✕</button>
+      </div>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="flyout-tabs">
+      <button type="button" class="flyout-tab-btn active" data-filter="all">Tất cả</button>
+      <button type="button" class="flyout-tab-btn" data-filter="unread">Chưa đọc</button>
+    </div>
+
+    <!-- Stream -->
+    <div id="flyoutNotificationsStream" class="flyout-stream"></div>
+  </div>
+  <div id="flyoutBackdrop" class="flyout-backdrop" style="display: none;"></div>
+
+  <!-- ========================================================================
+       FLOATING MINI-CHAT DRAWER (Matching @Home_1.png)
+       ======================================================================== -->
+  <div id="miniChatWidget" class="mini-chat-widget">
+    <!-- Mini-Chat Bar Header (Always visible in bottom-right) -->
+    <div id="miniChatHeader" class="mini-chat-header" title="Nhấn để mở / thu gọn tin nhắn nhanh">
+      <div class="mini-chat-header-main" style="display: flex; align-items: center; gap: 0.65rem; min-width: 0;">
+        <div class="avatar-ring mini-chat-avatar-wrap" style="width: 32px; height: 32px; flex-shrink: 0; position: relative;">
+          <img id="miniChatUserAvatar" src="" class="avatar-img" style="width: 28px; height: 28px;" />
+          <span class="mini-chat-online-dot" style="position: absolute; bottom: -1px; right: -1px; width: 9px; height: 9px; border-radius: 50%; background: #10b981; border: 2px solid #262626;"></span>
+        </div>
+        <div class="mini-chat-fab-icon" style="display: none; align-items: center; justify-content: center; width: 100%; height: 100%;">
+          <svg class="mini-chat-fab-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #ffffff; transform: translate(-1px, 1px);">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </div>
+        <span class="mini-chat-title" style="font-weight: 800; font-size: 0.92rem; white-space: nowrap; color: #ffffff;">Tin nhắn</span>
+        <span id="miniChatBadge" class="nav-badge mini-chat-badge is-hidden" data-count="0" style="display: none;">0</span>
+      </div>
+      <div class="mini-chat-header-actions" style="display: flex; align-items: center; gap: 0.35rem;">
+        <button type="button" id="miniChatNewBtn" class="mini-chat-icon-btn" title="Tin nhắn mới">
+          <i data-lucide="edit" style="width: 16px; height: 16px;"></i>
+        </button>
+        <button type="button" id="miniChatToggleBtn" class="mini-chat-icon-btn" title="Mở rộng / Thu gọn">
+          <i id="miniChatToggleIcon" data-lucide="chevron-up" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mini-Chat Body (Collapsible Drawer) -->
+    <div id="miniChatBody" class="mini-chat-body" style="display: none;">
+      <!-- Conversations List -->
+      <div id="miniChatConvListTab" style="display: flex; flex-direction: column; flex: 1 1 0%; height: 100%; min-height: 0; overflow: hidden;">
+        <div style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-glass); flex-shrink: 0;">
+          <input id="miniChatSearchInput" type="text" class="input-modern" placeholder="Tìm kiếm cuộc trò chuyện..." style="padding: 0.4rem 0.75rem; font-size: 0.8rem; border-radius: 999px;" />
+        </div>
+        <div id="miniChatConvItems" style="flex: 1 1 0%; min-height: 0; overflow-y: auto; padding: 0.4rem; display: flex; flex-direction: column; gap: 0.25rem;"></div>
+      </div>
+
+      <!-- Active Chat Room in Mini-Chat -->
+      <div id="miniChatActiveTab" style="display: none; flex-direction: column; flex: 1 1 0%; height: 100%; min-height: 0; overflow: hidden;">
+        <div style="padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--border-glass); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; min-width: 0;" id="miniChatActiveUserHeader">
+            <button type="button" id="miniChatBackToConvListBtn" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 0.2rem; display: flex; align-items: center;">
+              <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+            </button>
+            <div class="avatar-ring" style="width: 30px; height: 30px; flex-shrink: 0;">
+              <img id="miniChatActiveAvatar" src="" class="avatar-img" style="width: 26px; height: 26px;" />
+            </div>
+            <div style="min-width: 0;">
+              <div id="miniChatActiveName" style="font-weight: 700; font-size: 0.85rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+              <div style="font-size: 0.68rem; color: #10b981;">● Đang hoạt động</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.25rem;">
+            <button type="button" id="miniChatAudioCallBtn" class="mini-chat-icon-btn" title="Gọi thoại">
+              <i data-lucide="phone" style="width: 14px; height: 14px;"></i>
+            </button>
+            <button type="button" id="miniChatVideoCallBtn" class="mini-chat-icon-btn" title="Gọi video">
+              <i data-lucide="video" style="width: 14px; height: 14px;"></i>
+            </button>
+            <button type="button" id="miniChatExpandToFullBtn" class="mini-chat-icon-btn" title="Mở trang tin nhắn đầy đủ">
+              <i data-lucide="maximize-2" style="width: 15px; height: 15px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="miniChatMessagesStream" style="flex: 1 1 0%; min-height: 0; overflow-y: auto; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;"></div>
+
+        <form id="miniChatSendForm" style="padding: 0.55rem 0.75rem; border-top: 1px solid var(--border-glass); display: flex; gap: 0.45rem; align-items: center; flex-shrink: 0;">
+          <input id="miniChatInputText" type="text" class="input-modern" placeholder="Nhắn tin..." style="flex: 1 1 0%; min-width: 0; padding: 0.45rem 0.85rem; font-size: 0.82rem; border-radius: 999px;" autocomplete="off" />
+          <button type="submit" class="btn-gradient" style="padding: 0.45rem 0.75rem; border-radius: 999px; flex-shrink: 0;">
+            <i data-lucide="send" style="width: 15px; height: 15px;"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MESSENGER VOICE & VIDEO CALL MODAL
+       ======================================================================== -->
+  <div id="messengerCallModal" class="messenger-call-overlay" style="display: none;">
+    <div class="messenger-call-card" id="messengerCallCard">
+      <!-- Video Call Stage (visible when in video call mode) -->
+      <div id="messengerCallVideoStage" class="messenger-call-video-stage" style="display: none;">
+        <video id="messengerRemoteVideoSim" class="messenger-remote-video-sim" autoplay muted loop playsinline></video>
+        <div class="messenger-video-partner-badge">
+          <span class="chat-user-online-dot" style="position: static; width: 8px; height: 8px;"></span>
+          <span id="messengerVideoPartnerLabel">Đang kết nối camera HD</span>
+        </div>
+        <!-- Self PiP Camera Preview -->
+        <div id="messengerSelfPipWrap" class="messenger-self-pip-wrap">
+          <video id="messengerLocalVideo" class="messenger-local-video" autoplay muted playsinline></video>
+          <div id="messengerSelfPipFallback" class="messenger-self-pip-fallback">
+            <img id="messengerSelfPipAvatar" src="" class="avatar-img" style="width: 44px; height: 44px;" />
+            <span style="font-size: 0.68rem; color: rgba(255,255,255,0.75);">Camera của bạn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice / Avatar Stage -->
+      <div id="messengerCallVoiceStage" class="messenger-call-voice-stage">
+        <div class="messenger-call-encryption-pill">
+          <i data-lucide="lock" style="width: 12px; height: 12px;"></i>
+          <span>Được mã hóa đầu cuối trên Messenger</span>
+        </div>
+
+        <div class="messenger-call-avatar-pulse-wrap">
+          <div class="messenger-call-pulse-ring ring-1"></div>
+          <div class="messenger-call-pulse-ring ring-2"></div>
+          <div class="avatar-ring" style="width: 112px; height: 112px; position: relative; z-index: 2;">
+            <img id="messengerCallAvatar" src="" class="avatar-img" style="width: 102px; height: 102px;" />
+          </div>
+        </div>
+
+        <h3 id="messengerCallPartnerName" class="messenger-call-partner-name"></h3>
+        <div id="messengerCallStatusText" class="messenger-call-status-text">Đang gọi...</div>
+        <div id="messengerCallTimerText" class="messenger-call-timer-text" style="display: none;">00:00</div>
+      </div>
+
+      <!-- Floating Call Controls Bar -->
+      <div class="messenger-call-controls-bar">
+        <button type="button" id="messengerCallMuteBtn" class="messenger-call-ctrl-btn" title="Bật / Tắt micro">
+          <i data-lucide="mic" style="width: 20px; height: 20px;"></i>
+          <span>Micro</span>
+        </button>
+        <button type="button" id="messengerCallCameraBtn" class="messenger-call-ctrl-btn" title="Bật / Tắt camera video">
+          <i data-lucide="video" style="width: 20px; height: 20px;"></i>
+          <span>Camera</span>
+        </button>
+        <button type="button" id="messengerCallSpeakerBtn" class="messenger-call-ctrl-btn active" title="Loa ngoài">
+          <i data-lucide="volume-2" style="width: 20px; height: 20px;"></i>
+          <span>Loa</span>
+        </button>
+        <button type="button" id="messengerCallHangupBtn" class="messenger-call-ctrl-btn hangup" title="Kết thúc cuộc gọi">
+          <i data-lucide="phone-off" style="width: 20px; height: 20px;"></i>
+          <span>Kết thúc</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3-STEP CREATE POST & VIDEO MODAL (Matching @Create_post.png, @Create_post_1.png, @Create_post_2.png)
+       ======================================================================== -->
+  <div id="createPostModalOverlay" class="create-post-overlay" style="display: none;">
+    <div class="create-post-modal-card" id="createPostModalCard">
+
+      <!-- STEP 1: INTEGRATED POST COMPOSER & ALBUM DROPZONE -->
+      <div id="createStep1" class="create-modal-step">
+        <div class="create-modal-header" style="justify-content: space-between; gap: 0.75rem;">
+          <div style="display: flex; align-items: center; gap: 0.45rem;">
+            <span style="font-weight: 800; font-size: 1rem;">Tạo bài viết mới</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.4rem; background: rgba(15, 23, 42, 0.45); padding: 0.25rem; border-radius: 999px; border: 1px solid var(--border-glass);">
+            <button type="button" id="createModeComposerTabBtn" class="btn-gradient" style="padding: 0.34rem 0.85rem; font-size: 0.78rem; border-radius: 999px; font-weight: 700;">
+              <i data-lucide="pen-square" style="width: 14px; height: 14px;"></i>
+              <span>Đăng bài &amp; Phông nền Aa</span>
+            </button>
+            <button type="button" id="createModeDropzoneTabBtn" class="btn-secondary" style="padding: 0.34rem 0.85rem; font-size: 0.78rem; border-radius: 999px; font-weight: 700; border: none;">
+              <i data-lucide="images" style="width: 14px; height: 14px;"></i>
+              <span>Album / Cắt tỉ lệ</span>
+            </button>
+          </div>
+          <button type="button" class="create-modal-close-btn" id="closeCreateModalBtn" style="position: static;">✕</button>
+        </div>
+
+        <!-- Integrated Home Composer Panel (Default when clicking bottom-left Post button) -->
+        <section class="composer-card" id="homeComposerCard" style="padding: 1.35rem 1.5rem;">
+          <div style="display: flex; gap: 0.85rem; margin-bottom: 0.95rem;">
+            <div class="avatar-ring" style="width: 44px; height: 44px; flex-shrink: 0;">
+              <img id="composerUserAvatar" src="" class="avatar-img" style="width: 38px; height: 38px;" />
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div id="composerStageWrap" class="composer-stage-wrap">
+                <textarea id="composerText" class="input-modern composer-textarea" rows="4" placeholder="Bạn đang nghĩ gì thế? Chia sẻ dòng trạng thái, ảnh, video hoặc chọn phông nền Aa..." style="resize: none;"></textarea>
+              </div>
+
+              <!-- Facebook-style Background Theme Picker Bar (Aa) -->
+              <div id="composerBgPickerBar" class="composer-bg-picker-bar">
+                <button type="button" id="composerBgResetBtn" class="composer-bg-aa-badge" title="Mặc định (Không phông nền)">Aa</button>
+                <div id="composerBgSwatches" class="composer-bg-swatches"></div>
+                <span id="composerBgActiveLabel" class="composer-bg-active-label">Phông nền mặc định</span>
+              </div>
+
+              <!-- Image & Video preview -->
+              <div id="composerPreviewContainer" style="display: none; position: relative; margin-top: 0.75rem; border-radius: var(--radius-md); overflow: hidden; max-height: 360px; border: 1px solid var(--border-glass); background: #020617;">
+                <img id="composerPreviewImg" src="" style="width: 100%; max-height: 360px; object-fit: contain; display: block;" />
+                <video id="composerPreviewVideo" controls muted playsinline style="display: none; width: 100%; max-height: 360px; object-fit: contain; background: #000;"></video>
+                <div id="composerPreviewBadge" style="position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(8px); color: #fff; font-size: 0.74rem; font-weight: 700; padding: 0.28rem 0.65rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15);"></div>
+                <button type="button" id="removeComposerImage" title="Gỡ tệp đính kèm" style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.72); color: white; border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                  <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+                </button>
+              </div>
+              <!-- Emoji Picker Popover -->
+              <div id="composerEmojiPopover" class="emoji-grid-popover" style="display: none;"></div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-glass); padding-top: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <label class="btn-secondary" style="padding: 0.5rem 0.9rem; font-size: 0.84rem; cursor: pointer; white-space: nowrap;">
+                <i data-lucide="image" style="width: 16px; height: 16px; color: #523BE0;"></i>
+                <span>Ảnh / Video</span>
+                <input id="composerFileInput" type="file" accept="image/*,video/*" style="display: none;" />
+              </label>
+              <button type="button" id="composerBgToggleBtn" class="btn-secondary" style="padding: 0.5rem 0.9rem; font-size: 0.84rem; white-space: nowrap;">
+                <i data-lucide="palette" style="width: 16px; height: 16px; color: #D94E7A;"></i>
+                <span>Phông nền Aa</span>
+              </button>
+              <button type="button" id="composerEmojiBtn" class="btn-secondary" style="padding: 0.5rem 0.9rem; font-size: 0.84rem; white-space: nowrap;">
+                <i data-lucide="smile" style="width: 16px; height: 16px; color: #f59e0b;"></i>
+                <span>Cảm xúc</span>
+              </button>
+              <button type="button" id="composerOpenAlbumBtn" class="btn-secondary" style="padding: 0.5rem 0.9rem; font-size: 0.84rem; white-space: nowrap;">
+                <i data-lucide="layers" style="width: 16px; height: 16px; color: #523BE0;"></i>
+                <span>Album nhiều ảnh</span>
+              </button>
+            </div>
+            <button type="button" id="submitPostBtn" class="btn-gradient" style="padding: 0.58rem 1.45rem; font-size: 0.9rem; white-space: nowrap;">
+              <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+              <span>Đăng bài</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Multi-photo Album & Video Dropzone Mode -->
+        <div class="create-dropzone-body" id="createDropZone" style="display: none;">
+          <div class="create-media-icon-wrap">
+            <i data-lucide="images" style="width: 58px; height: 58px; color: #523BE0;"></i>
+          </div>
+          <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.45rem;">Kéo ảnh và video vào đây</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.35rem; max-width: 340px; line-height: 1.45;">
+            Hỗ trợ tải lên nhiều ảnh (album carousel) và video độ phân giải cao sắc nét (HD / 4K)
+          </p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem;">
+            <label class="btn-gradient" style="padding: 0.65rem 1.4rem; font-size: 0.92rem; cursor: pointer; border-radius: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap;">
+              <i data-lucide="upload" style="width: 17px; height: 17px; flex-shrink: 0;"></i>
+              <span>Chọn ảnh / video từ máy</span>
+              <input id="createFileInput" type="file" accept="image/*,video/*" multiple style="display: none;" />
+            </label>
+            <button type="button" id="createSwitchToTextBgBtn" class="btn-secondary" style="padding: 0.65rem 1.25rem; font-size: 0.9rem; border-radius: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap;">
+              <i data-lucide="palette" style="width: 17px; height: 17px; color: #C94EAC;"></i>
+              <span>Đăng chữ &amp; Phông nền Aa</span>
+            </button>
+          </div>
+          <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 0.75rem; font-size: 0.76rem; color: var(--text-muted);">
+            <span>✓ Chọn nhiều ảnh</span>
+            <span>•</span>
+            <span>✓ Video MP4, WEBM</span>
+            <span>•</span>
+            <span class="text-gradient" style="font-weight: 700;">Zero Storage Fee</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: CROP & PREVIEW (Matching @Create_post_1.png) -->
+      <div id="createStep2" class="create-modal-step" style="display: none;">
+        <div class="create-modal-header" style="justify-content: space-between;">
+          <button type="button" id="createBackToStep1Btn" class="create-nav-btn" title="Quay lại">
+            <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i>
+          </button>
+          <span style="font-weight: 800; font-size: 1rem;">Cắt &amp; Xem trước</span>
+          <button type="button" id="createGoToStep3Btn" style="background: none; border: none; color: #523BE0; font-weight: 800; font-size: 0.95rem; cursor: pointer;">
+            Tiếp
+          </button>
+        </div>
+        <div class="create-preview-body">
+          <div class="create-media-viewport" id="createMediaViewport">
+            <img id="createImgPreview" src="" alt="Preview" style="display: none;" />
+            <video id="createVideoPreview" controls style="display: none; max-width: 100%; max-height: 100%; object-fit: contain;"></video>
+            <!-- Viewport Multi-image Nav Arrows & Counter -->
+            <button type="button" id="createPrevMediaBtn" class="ig-carousel-btn prev" style="display: none;">
+              <i data-lucide="chevron-left" style="width: 18px; height: 18px;"></i>
+            </button>
+            <button type="button" id="createNextMediaBtn" class="ig-carousel-btn next" style="display: none;">
+              <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+            </button>
+            <div id="createMediaCounter" class="ig-carousel-counter" style="display: none;">1 / 1</div>
+          </div>
+          <!-- Thumbnail strip tray for multi-image management -->
+          <div class="create-thumbs-tray" id="createThumbsTray" style="display: none;"></div>
+          <input id="createAddMoreInput" type="file" accept="image/*,video/*" multiple style="display: none;" />
+          <!-- Bottom Tool Dock (Aspect Ratio & Zoom) -->
+          <div class="create-crop-tools">
+            <div class="create-ratio-selector">
+              <button type="button" class="ratio-btn active" data-ratio="original">Gốc</button>
+              <button type="button" class="ratio-btn" data-ratio="1:1">1:1</button>
+              <button type="button" class="ratio-btn" data-ratio="4:5">4:5</button>
+              <button type="button" class="ratio-btn" data-ratio="16:9">16:9</button>
+            </div>
+            <div style="font-size: 0.78rem; color: #10b981; font-weight: 700; display: flex; align-items: center; gap: 0.35rem;">
+              <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Sắc nét HD
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: DETAILS & SHARE (Matching @Create_post_2.png) -->
+      <div id="createStep3" class="create-modal-step" style="display: none;">
+        <div class="create-modal-header" style="justify-content: space-between;">
+          <button type="button" id="createBackToStep2Btn" class="create-nav-btn" title="Quay lại">
+            <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i>
+          </button>
+          <span style="font-weight: 800; font-size: 1rem;">Tạo bài viết mới</span>
+          <button type="button" id="createFinalShareBtn" class="btn-gradient" style="padding: 0.4rem 1.15rem; font-size: 0.88rem; border-radius: 999px;">
+            Chia sẻ
+          </button>
+        </div>
+        <div class="create-details-split">
+          <!-- Left: Media Viewport -->
+          <div class="create-details-media-pane" id="createDetailsMediaPane" style="position: relative;">
+            <img id="createFinalImgPreview" src="" alt="Preview" style="display: none;" />
+            <video id="createFinalVideoPreview" controls style="display: none; max-width: 100%; max-height: 100%; object-fit: contain;"></video>
+            <!-- Step 3 Carousel Navigation -->
+            <button type="button" id="createStep3PrevBtn" class="ig-carousel-btn prev" style="display: none;">
+              <i data-lucide="chevron-left" style="width: 18px; height: 18px;"></i>
+            </button>
+            <button type="button" id="createStep3NextBtn" class="ig-carousel-btn next" style="display: none;">
+              <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+            </button>
+            <div id="createStep3Counter" class="ig-carousel-counter" style="display: none;">1 / 1</div>
+          </div>
+
+          <!-- Right: Metadata & Options -->
+          <div class="create-details-form-pane">
+            <!-- Author Row -->
+            <div style="padding: 1rem 1.25rem 0.5rem; display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid var(--border-glass);">
+              <div class="avatar-ring" style="width: 38px; height: 38px; flex-shrink: 0;">
+                <img id="createAuthorAvatar" src="" class="avatar-img" style="width: 32px; height: 32px;" />
+              </div>
+              <div style="min-width: 0;">
+                <div id="createAuthorName" style="font-weight: 800; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+                <div id="createAuthorHandle" style="font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+              </div>
+            </div>
+
+            <!-- Caption Textarea -->
+            <div style="padding: 0.85rem 1.25rem; flex: 1; display: flex; flex-direction: column;">
+              <textarea id="createCaptionInput" class="input-modern" rows="5" placeholder="Viết chú thích... Bạn có thể gắn thẻ bạn bè hoặc thêm #hashtag" style="resize: none; border-radius: 12px;"></textarea>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem;">
+                <button type="button" id="createCaptionEmojiBtn" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">😊</button>
+                <span id="createCaptionCount" style="font-size: 0.74rem; color: var(--text-muted);">0 / 2,200</span>
+              </div>
+            </div>
+
+            <!-- Location Row -->
+            <div class="create-accordion-row">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i data-lucide="map-pin" style="width: 17px; height: 17px; color: #D94E7A; flex-shrink: 0;"></i>
+                <input id="createLocationInput" type="text" class="input-modern" placeholder="Thêm vị trí (vd: Hà Nội, TP. Hồ Chí Minh...)" style="border: none; background: transparent; padding: 0.2rem 0; font-size: 0.88rem; flex: 1;" />
+              </div>
+            </div>
+
+            <!-- Audio / Music Selector -->
+            <div class="create-accordion-row">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i data-lucide="music" style="width: 17px; height: 17px; color: #523BE0; flex-shrink: 0;"></i>
+                <select id="createAudioSelect" class="input-modern" style="border: none; background: transparent; padding: 0.2rem 0; font-size: 0.88rem; cursor: pointer; flex: 1;">
+                  <option value="">♫ Chọn bài hát nền (Tùy chọn)</option>
+                  <option value="♫ Âm thanh gốc - Lofi Beats ☕">♫ Âm thanh gốc - Lofi Beats ☕</option>
+                  <option value="♫ Âm thanh gốc - Chill Sunset 🌅">♫ Âm thanh gốc - Chill Sunset 🌅</option>
+                  <option value="♫ Âm thanh gốc - Synthwave Night 🌌">♫ Âm thanh gốc - Synthwave Night 🌌</option>
+                  <option value="♫ Âm thanh gốc - Deep Focus Code 💻">♫ Âm thanh gốc - Deep Focus Code 💻</option>
+                  <option value="♫ Âm thanh gốc - Acoustic Summer 🎸">♫ Âm thanh gốc - Acoustic Summer 🎸</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Advanced Settings -->
+            <div class="create-accordion-row">
+              <div style="font-weight: 700; font-size: 0.86rem; margin-bottom: 0.65rem; color: var(--text-secondary);">Cài đặt nâng cao</div>
+              <div style="display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.82rem;">
+                <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                  <span>Ẩn số lượt thích trên bài viết này</span>
+                  <input id="createHideLikesToggle" type="checkbox" style="accent-color: #523BE0; width: 16px; height: 16px;" />
+                </label>
+                <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                  <span>Tắt tính năng bình luận</span>
+                  <input id="createDisableCommentsToggle" type="checkbox" style="accent-color: #523BE0; width: 16px; height: 16px;" />
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Main JavaScript Bundle -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
