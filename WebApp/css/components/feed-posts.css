@@ -1,0 +1,1500 @@
+/* ==========================================================================
+   INSTAGRAM-STYLE POST CARDS, MULTI-REACTIONS & DOUBLE-TAP HEART
+   ========================================================================== */
+
+/* Facebook-style Composer Stage & Background Swatch Picker (Aa) */
+.composer-stage-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  transition: background 0.25s ease, min-height 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease;
+}
+
+.composer-stage-wrap.has-bg-theme {
+  min-height: 220px;
+  padding: 1.5rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 28px rgba(15, 23, 42, 0.35);
+  overflow: hidden;
+}
+
+.composer-stage-wrap.has-bg-theme::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.22), transparent 55%);
+  pointer-events: none;
+}
+
+.composer-stage-wrap.has-bg-theme .composer-textarea {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  text-align: center;
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.42;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.composer-stage-wrap.has-bg-theme .composer-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-weight: 700;
+}
+
+.composer-bg-picker-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid var(--border-glass);
+  flex-wrap: wrap;
+}
+
+[data-theme="light"] .composer-bg-picker-bar {
+  background: rgba(241, 245, 249, 0.85);
+}
+
+.composer-bg-aa-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-highlight);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.composer-bg-aa-badge:hover,
+.composer-bg-aa-badge.is-active {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px var(--brand-primary);
+}
+
+.composer-bg-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+
+.composer-bg-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease, border-color 0.16s ease;
+  flex-shrink: 0;
+}
+
+.composer-bg-swatch:hover {
+  transform: translateY(-2px) scale(1.1);
+}
+
+.composer-bg-swatch.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2.5px var(--brand-primary), 0 4px 12px var(--brand-glow);
+  transform: scale(1.12);
+}
+
+.composer-bg-active-label {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Facebook-Style Background Status Card in Feed */
+.post-fb-bg-card {
+  position: relative;
+  margin: 0.2rem 0.65rem;
+  min-height: 215px;
+  padding: 1.7rem 1.5rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 24px rgba(15, 23, 42, 0.24);
+  background: var(--grad-primary);
+}
+
+.post-fb-bg-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.22), transparent 50%),
+    radial-gradient(circle at 84% 82%, rgba(0, 0, 0, 0.18), transparent 55%);
+  pointer-events: none;
+}
+
+.post-fb-bg-text {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+  max-width: 520px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.post-fb-bg-text .hashtag-link {
+  color: #fde047 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================
+   Plain Text-Only Status Card (Threads / Compact Facebook Style)
+   ========================================== */
+/* Text-only posts share the exact same card frame (width, radius, header,
+   action bar, meta) as media posts — only the body content differs. */
+.post-text-only-card {
+  position: relative;
+  margin: 0.1rem 0.55rem 0.15rem;
+  padding: 0.35rem 0.45rem 0.4rem;
+  font-size: 0.96rem;
+  line-height: 1.56;
+  color: var(--text-primary);
+  word-break: break-word;
+  white-space: normal;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.post-text-only-card .caption-text-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-text-only-card:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+body.light-theme .post-text-only-card:hover {
+  background: rgba(15, 23, 42, 0.025);
+}
+
+.post-text-only-card.is-short-status {
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.48;
+  letter-spacing: -0.01em;
+}
+
+.caption-text-content.is-clamped-text,
+.post-text-only-body.is-clamped-text,
+.caption-body-text.is-clamped-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-caption-expand-btn {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--brand-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.post-caption-expand-btn:hover {
+  text-decoration: underline;
+  color: var(--brand-primary-hover);
+}
+
+.post-inline-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.post-inline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--brand-subtle);
+  border: 1px solid var(--border-brand);
+  color: var(--brand-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ig-post-card {
+  position: relative;
+  overflow: visible;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+.ig-media-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 640px;
+  border-radius: var(--radius-md);
+  margin: 0.25rem 0.65rem;
+  user-select: none;
+}
+
+.ig-media-wrapper img,
+.post-media-img {
+  max-width: 100%;
+  max-height: 640px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.ig-double-tap-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 5.5rem;
+  pointer-events: none;
+  z-index: 30;
+  filter: drop-shadow(0 12px 28px rgba(244, 63, 94, 0.65));
+  animation: igHeartBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes igHeartBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(-12deg);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(1.28) rotate(6deg);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(-50%, -50%) scale(1.0) rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -65%) scale(1.18) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.ig-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.15rem 0.45rem;
+}
+
+.ig-action-left {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ig-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  padding: 0.48rem 0.65rem;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), color 0.16s ease;
+}
+
+.ig-icon-btn:hover {
+  background: var(--brand-subtle);
+  transform: scale(1.06);
+}
+
+.ig-icon-btn:active {
+  transform: scale(0.93);
+}
+
+.ig-icon-btn.saved-active {
+  color: var(--brand-coral);
+}
+
+/* Reaction Hover/Tap Dock */
+.ig-reaction-trigger-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ig-reaction-dock {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-popover);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.92);
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.2s;
+  z-index: 240;
+}
+
+.ig-reaction-dock::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 100%;
+  height: 18px;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.ig-reaction-trigger-wrap:hover .ig-reaction-dock,
+.ig-reaction-dock.dock-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+}
+
+.ig-dock-emoji.is-active {
+  background: var(--brand-subtle);
+  box-shadow: inset 0 0 0 1.5px var(--brand-primary);
+}
+
+.ig-dock-emoji {
+  background: none;
+  border: none;
+  font-size: 1.38rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background 0.15s ease;
+}
+
+.ig-dock-emoji:hover {
+  transform: translateY(-6px) scale(1.32);
+  background: var(--brand-subtle);
+}
+
+/* Top-Right Post More Options Menu (⋯) */
+.ig-more-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 230px;
+  background: var(--surface-elevated);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-popover);
+  padding: 0.4rem;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  animation: popoverSlideUp 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Story Author Insights Drawer (Viewers + Reactions) */
+.story-insights-sheet {
+  position: absolute;
+  inset: auto 0 0 0;
+  max-height: 74%;
+  background: var(--surface-elevated);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid var(--border-brand);
+  border-radius: 24px 24px 0 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-popover), 0 -16px 40px rgba(0, 0, 0, 0.65);
+  animation: popoverSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Chat Bubbles */
+.chat-bubble-me {
+  background: var(--grad-primary);
+  color: #ffffff;
+  border-radius: 18px 18px 4px 18px;
+  padding: 0.72rem 1.05rem;
+  max-width: 74%;
+  box-shadow: 0 6px 20px -4px var(--brand-glow);
+  word-break: break-word;
+}
+
+.chat-bubble-them {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px 18px 18px 4px;
+  padding: 0.72rem 1.05rem;
+  max-width: 74%;
+  word-break: break-word;
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.76);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Trending Tag Item */
+.trending-tag-item {
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.trending-tag-item:hover {
+  background: var(--brand-subtle);
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   STORY PROGRESS BAR, FLOATING REACTIONS & AUDIO VISUALIZER
+   ========================================================================== */
+@keyframes storyProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes floatReactionUp {
+  0% {
+    transform: translateY(0) scale(0.6) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-130px) scale(1.35) rotate(-10deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-270px) scale(1.1) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+.story-floating-emoji {
+  position: absolute;
+  bottom: 92px;
+  font-size: 2.1rem;
+  pointer-events: none;
+  z-index: 25;
+  animation: floatReactionUp 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.story-reaction-btn {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  font-size: 1.25rem;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background 0.18s ease;
+}
+
+.story-reaction-btn:hover {
+  transform: translateY(-4px) scale(1.22);
+  background: var(--surface-hover);
+}
+
+.story-reaction-btn:active {
+  transform: scale(0.92);
+}
+
+/* ==========================================================================
+   INSTAGRAM POST DETAIL MODAL (DESKTOP 2-COLUMN & MOBILE STACKED)
+   ========================================================================== */
+.post-detail-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.post-detail-modal-card {
+  width: 100%;
+  max-width: 1100px;
+  height: min(88vh, 840px);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  box-shadow: var(--shadow-popover);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  animation: popoverSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.post-detail-media-pane {
+  flex: 1.38;
+  background: radial-gradient(circle at center, var(--bg-subtle) 0%, var(--bg-canvas) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  min-height: 380px;
+  min-width: 0;
+}
+
+.post-detail-media-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0.75rem;
+}
+
+.post-detail-media-stage video,
+.post-detail-media-pane img,
+.post-detail-main-img,
+.detail-carousel-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.post-detail-carousel-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.post-detail-carousel-stage .ig-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.post-detail-carousel-stage .ig-carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.post-detail-carousel-stage .ig-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+}
+
+.post-detail-carousel-stage .ig-carousel-btn.prev {
+  left: 14px;
+}
+
+.post-detail-carousel-stage .ig-carousel-btn.next {
+  right: 14px;
+}
+
+.post-detail-carousel-stage .ig-carousel-counter {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: auto;
+  z-index: 12;
+}
+
+.post-detail-carousel-stage .ig-carousel-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+}
+
+.post-detail-theme-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.post-detail-theme-text {
+  font-weight: 800;
+  line-height: 1.45;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+  max-width: 480px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* Mobile-only floating close button over media pane */
+.post-detail-close-btn {
+  display: none;
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-highlight);
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 25;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.post-detail-close-btn:hover {
+  background: rgba(239, 68, 68, 0.9);
+  transform: scale(1.08);
+  border-color: #ef4444;
+}
+
+/* Right Column: Info Pane */
+.post-detail-info-pane {
+  width: 440px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-elevated);
+  border-left: 1px solid var(--border-glass);
+  min-width: 0;
+}
+
+/* Header */
+.post-detail-header {
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  background: var(--surface-card);
+  position: relative;
+  z-index: 30;
+}
+
+.post-detail-author-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.post-detail-avatar-ring {
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.post-detail-author-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--surface-card);
+  display: block;
+}
+
+.post-detail-author-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.post-detail-author-name {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s ease;
+}
+
+.post-detail-author-group:hover .post-detail-author-name {
+  color: var(--brand-primary-hover);
+}
+
+.post-detail-author-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.08rem;
+}
+
+.post-detail-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.post-detail-more-wrap {
+  position: relative;
+}
+
+.post-detail-more-btn,
+.post-detail-header-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.post-detail-more-btn:hover {
+  background: var(--brand-subtle);
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.post-detail-header-close-btn:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.42);
+  color: #f87171;
+  transform: translateY(-1px);
+}
+
+.post-detail-more-dropdown {
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 195px;
+  z-index: 60;
+}
+
+/* Caption Card in Info Pane */
+.post-detail-caption {
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--brand-subtle);
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--text-primary);
+  word-break: break-word;
+  flex-shrink: 0;
+  max-height: 175px;
+  overflow-y: auto;
+}
+
+.post-detail-caption-inner {
+  display: block;
+}
+
+.post-detail-caption-author {
+  font-weight: 800;
+  margin-right: 0.45rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.post-detail-caption-author:hover {
+  color: var(--brand-primary-hover);
+  text-decoration: underline;
+}
+
+.post-detail-badges {
+  margin-top: 0.5rem;
+}
+
+/* Comments Stream */
+.post-detail-comments-stream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-height: 160px;
+}
+
+.post-detail-comments-stream::-webkit-scrollbar,
+.post-detail-caption::-webkit-scrollbar {
+  width: 5px;
+}
+
+.post-detail-comments-stream::-webkit-scrollbar-thumb,
+.post-detail-caption::-webkit-scrollbar-thumb {
+  background: var(--brand-subtle);
+  border-radius: 999px;
+}
+
+.post-detail-comments-empty {
+  margin: auto 0;
+  padding: 2.25rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+}
+
+.post-detail-comments-empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--brand-subtle);
+  border: 1px solid var(--border-brand);
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.35rem;
+}
+
+.post-detail-comments-empty-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.post-detail-comments-empty-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Comment Items & Bubbles */
+.post-detail-comment-item {
+  display: flex;
+  gap: 0.7rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  align-items: flex-start;
+}
+
+.post-detail-comment-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1.5px solid var(--border-subtle);
+  margin-top: 2px;
+}
+
+.post-detail-comment-main {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.post-detail-comment-bubble {
+  background: var(--surface-hover);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  padding: 0.55rem 0.8rem;
+  display: inline-block;
+  max-width: 100%;
+}
+
+[data-theme="light"] .post-detail-comment-bubble {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.post-detail-comment-author,
+.post-detail-reply-author {
+  font-weight: 800;
+  margin-right: 0.4rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: color 0.15s ease;
+}
+
+.post-detail-comment-author:hover,
+.post-detail-reply-author:hover {
+  color: var(--brand-primary-hover);
+  text-decoration: underline;
+}
+
+.post-detail-comment-text,
+.post-detail-reply-text {
+  color: var(--text-primary);
+}
+
+.post-detail-comment-meta,
+.post-detail-reply-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.28rem;
+  padding-left: 0.25rem;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.post-detail-comment-action-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.post-detail-comment-action-btn:hover {
+  color: var(--text-primary);
+}
+
+.post-detail-comment-action-btn.is-danger {
+  color: var(--brand-coral);
+}
+
+.post-detail-comment-action-btn.is-danger:hover {
+  color: var(--brand-coral);
+}
+
+.post-detail-reply-count {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+/* Nested Replies */
+.post-detail-replies-list {
+  margin-top: 0.55rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--border-brand);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.post-detail-reply-item {
+  display: flex;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  align-items: flex-start;
+}
+
+.post-detail-reply-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1.5px solid var(--border-brand);
+  margin-top: 2px;
+}
+
+.post-detail-reply-main {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.post-detail-reply-bubble {
+  background: var(--brand-subtle);
+  border: 1px solid var(--border-brand);
+  border-radius: 12px;
+  padding: 0.45rem 0.7rem;
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* Action & Engagement Footer */
+.post-detail-footer {
+  border-top: 1px solid var(--border-hairline);
+  padding: 0.75rem 1.15rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--surface-card);
+  position: relative;
+  z-index: 20;
+}
+
+.post-detail-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.post-detail-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.post-detail-reaction-wrap,
+.post-detail-action-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.post-detail-footer .action-count-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.detail-reaction-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.detail-reaction-btn:hover {
+  transform: scale(1.16);
+}
+
+.detail-reaction-btn:active {
+  transform: scale(0.92);
+}
+
+.detail-reaction-btn.liked-active {
+  color: var(--brand-coral);
+  filter: drop-shadow(0 2px 8px rgba(244, 63, 94, 0.45));
+}
+
+.post-detail-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.detail-likes-summary {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+}
+
+.detail-likes-summary:hover {
+  text-decoration: underline;
+}
+
+.detail-timestamp {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* Quick Comment Composer in Detail Modal */
+.post-detail-comment-box {
+  padding: 0.65rem 1.15rem 0.85rem;
+  border-top: 1px solid var(--border-glass);
+  background: var(--surface-card);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.post-detail-reply-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 10px;
+  background: var(--brand-subtle);
+  border: 1px solid var(--border-brand);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.post-detail-reply-banner-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0.1rem 0.25rem;
+  border-radius: 4px;
+}
+
+.post-detail-reply-banner-close:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.post-detail-comment-input-wrap.ig-quick-comment-row {
+  margin-top: 0;
+  padding: 0.42rem 0.55rem 0.42rem 0.75rem;
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+[data-theme="light"] .post-detail-comment-input-wrap.ig-quick-comment-row {
+  background: rgba(15, 23, 42, 0.035);
+}
+
+.post-detail-comment-input-wrap.ig-quick-comment-row:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--brand-subtle);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.post-detail-emoji-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.post-detail-emoji-btn:hover {
+  transform: scale(1.15);
+}
+
+.post-detail-comment-submit.ig-quick-comment-submit {
+  background: var(--grad-warm);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px var(--brand-glow);
+}
+
+.post-detail-comment-submit.ig-quick-comment-submit:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(244, 63, 94, 0.4);
+}
+
+@media (max-width: 860px) {
+  .post-detail-modal-overlay {
+    padding: 0;
+  }
+  .post-detail-modal-card {
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .post-detail-media-pane {
+    min-height: 240px;
+    max-height: 46vh;
+    flex: none;
+  }
+  .post-detail-info-pane {
+    width: 100%;
+    flex: 1;
+    border-left: none;
+  }
+  .post-detail-close-btn {
+    display: flex;
+  }
+}
+
+.ig-quick-comment-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-top: 1px solid var(--border-glass);
+  padding-top: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.ig-quick-comment-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  flex: 1;
+}
+
+.ig-quick-comment-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ig-quick-comment-submit {
+  background: none;
+  border: none;
+  color: var(--brand-primary);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  padding: 0 0.2rem;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.ig-quick-comment-submit:hover {
+  color: var(--brand-primary-hover);
+  transform: scale(1.05);
+}
+
+.story-music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-brand);
+  color: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@keyframes eqPulse {
+  0%, 100% { height: 4px; }
+  50% { height: 13px; }
+}
+
+.eq-bar {
+  display: inline-block;
+  width: 3px;
+  background: var(--brand-coral);
+  border-radius: 2px;
+  animation: eqPulse 0.75s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
+  background: var(--brand-primary);
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.4s;
+  background: var(--brand-cyan);
+}
+
+/* ==========================================================================
+   POST CARD: CAPTION DIRECTLY UNDER MEDIA, ABOVE ACTION ICONS (@Post.png)
+   ========================================================================== */
+.post-caption-under-media {
+  padding: 0.75rem 1.15rem 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.post-caption-under-media .caption-author {
+  font-weight: 800;
+  margin-right: 0.45rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-block;
+}
+
+.post-caption-under-media .caption-author:hover {
+  text-decoration: underline;
+}
+
+.post-caption-under-media .caption-tag {
+  color: var(--brand-primary);
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 0.35rem;
+}
+
+.post-caption-under-media .caption-tag:hover {
+  color: var(--brand-primary-hover);
+  text-decoration: underline;
+}
+
+.post-meta-under-actions {
+  padding: 0 1.15rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+}
+
+.post-likes-summary {
+  font-weight: 800;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.post-view-comments-link {
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: color 0.15s ease;
+}
+
+.post-view-comments-link:hover {
+  color: var(--text-secondary);
+}
+
+.post-timestamp-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   Compact Single-Column Detail Modal for Plain Text Posts
+   ========================================== */
+.post-detail-modal-card.is-text-only-modal {
+  max-width: 600px;
+  height: auto;
+  max-height: 86vh;
+}
+
+.post-detail-modal-card.is-text-only-modal .post-detail-media-pane {
+  display: none;
+}
+
+.post-detail-modal-card.is-text-only-modal .post-detail-info-pane {
+  width: 100%;
+  max-height: 86vh;
+  border-left: none;
+}
+
+.post-detail-caption.is-text-only-detail-body,
+.post-detail-caption-block.is-text-only-detail-body {
+  background: var(--brand-subtle);
+  border: 1px solid var(--border-brand);
+  border-radius: 16px;
+  padding: 1.05rem 1.2rem;
+  margin: 0.95rem 1.15rem 0.35rem;
+  font-size: 1.03rem;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 240px;
+}
+
+
