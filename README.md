@@ -18,7 +18,7 @@
 
 ## Giới thiệu
 
-**Nexa** là ứng dụng mạng xã hội được phát triển bởi Nhóm 1 lớp NT106 tại Trường Đại học Công nghệ Thông tin (UIT). Ứng dụng kết hợp **WinForms Desktop Host (.NET Framework 4.8)** đóng vai trò máy chủ HTTP tĩnh đa luồng với **Web SPA Vanilla ES Module** mang phong cách thiết kế **Deep Purple → Coral Gradient & Glassmorphism**, kết nối trực tiếp tới **Node.js REST API Server** trên MySQL 8.4 LTS và Redis 8.10 Cache.
+**Nexa** là ứng dụng mạng xã hội kết hợp **WinForms Desktop Host (.NET Framework 4.8)** đóng vai trò máy chủ HTTP tĩnh đa luồng với **Web SPA Vanilla ES Module** mang phong cách thiết kế **Deep Purple → Coral Gradient & Glassmorphism**, kết nối trực tiếp tới **Node.js REST API Server** trên MySQL 8.4 LTS và Redis 8.10 Cache.
 
 ### Design System
 
@@ -57,7 +57,7 @@ Gradient chính: `linear-gradient(110deg, #523BE0 0%, #9D4EDD 45%, #D94E7A 75%, 
 
 1. **Sao chép kho mã nguồn**:
    ```bash
-   git clone https://github.com/tranthehuuphuc/Group1_NT106.git
+   git clone https://github.com/NhatWoan-20/Nexa.git
    ```
 
 2. **Khởi chạy nhanh bằng script tự động**:
@@ -102,12 +102,9 @@ Mọi đóng góp nhằm hoàn thiện Nexa đều được trân trọng:
 4. Push lên nhánh (`git push origin feature/TinhNangMoi`)
 5. Mở Pull Request
 
-## Nhóm tác giả
+## Tác giả
 
-- **Trần Thế Hữu Phúc**: [@tranthehuuphuc](https://github.com/tranthehuuphuc)
-- **Trần Thị Thúy Vy**: [@vytr09](https://github.com/vytr09)
-- **Lê Thị Bích Tuyền**: [@tuyen2201](https://github.com/tuyen2201)
-- **Nguyễn Nhật Quang**: [@NhatWoan-20](https://github.com/NhatWoan-20)
+- [@NhatWoan-20](https://github.com/NhatWoan-20)
 
 ## Giấy phép
 
