@@ -1,0 +1,801 @@
+/* ==========================================================================
+   MULTI-DEVICE RESPONSIVE BREAKPOINTS (STAGES 1 - 5)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   STAGE 3: MEDIUM DESKTOP (1160px - 1439px) (@Image-3.png)
+   - Left sidebar: Full expanded width (245px) with brand title & text labels
+   - Right sidebar: Automatically hidden (display: none !important) for breathing room
+   - Center main column: Balanced, comfortable viewport
+   - Mini-chat: Docked tab at bottom right (width: 330px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1160px) and (max-width: 1439px) {
+  .app-layout {
+    max-width: 1380px;
+    grid-template-columns: 240px minmax(0, 1fr) 295px;
+    gap: 1.25rem;
+    padding: 1.25rem 1.25rem;
+  }
+  .app-layout.sidebar-collapsed {
+    grid-template-columns: 80px minmax(0, 1fr) 295px;
+  }
+  .mini-chat-widget.is-open {
+    right: 24px;
+    width: 330px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 2: NARROW TABLET / COMPACT DESKTOP (768px - 1159px) (@Image-2.png)
+   - Left sidebar: Automatically collapsed to icon-only mode (80px)
+   - Labels & brand text: Hidden; icons centered in 48x48 rounded squares with tooltips
+   - Right sidebar: Automatically hidden (display: none !important)
+   - Mini-chat: Redesigned compact dock tab in bottom right (width: 310px; right: 20px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1159px) {
+  .app-layout,
+  .app-layout.sidebar-collapsed {
+    max-width: 100% !important;
+    grid-template-columns: 80px minmax(0, 1fr) !important;
+    gap: 1.25rem !important;
+    padding: 1.25rem 1rem !important;
+  }
+  .right-sidebar {
+    display: none !important;
+  }
+  .left-sidebar .sidebar-brand-text,
+  .left-sidebar .nav-label {
+    display: none !important;
+  }
+  .left-sidebar .sidebar-header-row {
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    padding: 0.25rem 0 !important;
+  }
+  .left-sidebar #sidebarCollapseBtn {
+    display: none !important;
+  }
+  .left-sidebar .nav-item {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 auto !important;
+    border-radius: 14px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    overflow: visible !important;
+  }
+  .left-sidebar .nav-item * {
+    pointer-events: none;
+  }
+  .left-sidebar .nav-item:hover {
+    transform: none !important;
+    background: var(--brand-subtle) !important;
+    color: #ffffff !important;
+  }
+  .left-sidebar .nav-item:hover i,
+  .left-sidebar .nav-item:hover svg {
+    transform: scale(1.14);
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .left-sidebar .nav-item::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-highlight);
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    box-shadow: var(--shadow-card), 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.18s ease;
+    z-index: 500;
+  }
+  .left-sidebar .nav-item:hover::after {
+    opacity: 1;
+  }
+  .left-sidebar .nav-item::before {
+    content: '';
+    position: absolute;
+    left: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent var(--border-highlight) transparent transparent;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    z-index: 501;
+  }
+  .left-sidebar .nav-item:hover::before {
+    opacity: 1;
+  }
+  .left-sidebar .nav-badge {
+    position: absolute !important;
+    top: 4px !important;
+    right: 8px !important;
+    padding: 1px 5px !important;
+    font-size: 0.62rem !important;
+    pointer-events: none !important;
+  }
+  .left-sidebar #quickPostBtn {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 auto !important;
+    border-radius: 14px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .left-sidebar #quickPostBtn .nav-label {
+    display: none !important;
+  }
+  .user-pill-card .user-pill-info,
+  .user-pill-card .user-pill-chevron {
+    display: none !important;
+  }
+  .user-pill-card {
+    flex-direction: column !important;
+    padding: 0.55rem 0.35rem !important;
+    gap: 0.5rem !important;
+    justify-content: center !important;
+  }
+  #navCurrentUserPill {
+    justify-content: center !important;
+  }
+  .user-account-popover {
+    left: 0 !important;
+    right: auto !important;
+    width: 260px !important;
+  }
+  .chat-split-card {
+    grid-template-columns: 255px minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+  .chat-split-card.info-open {
+    grid-template-columns: 235px minmax(0, 1fr) 245px !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+  .mini-chat-widget {
+    right: 20px !important;
+  }
+  .mini-chat-widget.is-open {
+    width: 330px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 1: MOBILE VIEWPORT (< 768px) (@Image-1.png)
+   - Mobile top header: Sticky bar with logo, notifications, theme toggle, logout
+   - Left sidebar: Repurposed as fixed bottom navigation bar (62px height)
+   - Right sidebar: Hidden
+   - Mini-chat: Redesigned compact circular floating action button (FAB) at bottom-right
+   - Mini-chat drawer: Expands to smooth centered bottom sheet modal when opened
+   - Feed & Content: High priority single column with clean spacing
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .mobile-top-bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 250;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 0.55rem 0.75rem;
+    gap: 0.5rem;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .app-layout,
+  .app-layout.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0.75rem 0.65rem 5.5rem !important;
+    gap: 1rem !important;
+  }
+
+  .stories-bar-card {
+    top: 58px !important;
+    z-index: 45 !important;
+  }
+
+  .right-sidebar {
+    display: none !important;
+  }
+
+  .left-sidebar,
+  .app-layout.sidebar-collapsed .left-sidebar {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    z-index: 300;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: 60px !important;
+    padding: 0.25rem 0.35rem !important;
+    gap: 2px !important;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-top: 1px solid var(--border-glass);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.4);
+    overflow: visible !important;
+  }
+
+  .sidebar-header-row,
+  #quickPostBtn,
+  #themeToggleBtn,
+  .nav-label {
+    display: none !important;
+  }
+
+  .sidebar-nav-menu,
+  .app-layout.sidebar-collapsed .sidebar-nav-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    gap: 2px !important;
+    overflow: visible !important;
+  }
+
+  .left-sidebar .nav-item,
+  .app-layout.sidebar-collapsed .left-sidebar .nav-item,
+  .app-layout.sidebar-collapsed .nav-item {
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 42px !important;
+    margin: 0 !important;
+    padding: 0.3rem 0.12rem !important;
+    gap: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .left-sidebar .nav-item i,
+  .left-sidebar .nav-item svg,
+  .app-layout.sidebar-collapsed .nav-item i,
+  .app-layout.sidebar-collapsed .nav-item svg {
+    width: 19px !important;
+    height: 19px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .left-sidebar .nav-badge,
+  .app-layout.sidebar-collapsed .nav-badge {
+    position: absolute !important;
+    top: 2px !important;
+    right: 2px !important;
+    margin: 0 !important;
+    padding: 1px 4px !important;
+    min-width: 14px !important;
+    height: 14px !important;
+    font-size: 0.56rem !important;
+    line-height: 1 !important;
+    pointer-events: none !important;
+    z-index: 5 !important;
+  }
+
+  .left-sidebar .nav-item:hover {
+    transform: none !important;
+  }
+
+  .left-sidebar .nav-item::after,
+  .left-sidebar .nav-item::before,
+  .app-layout.sidebar-collapsed .nav-item::after,
+  .app-layout.sidebar-collapsed .nav-item::before {
+    display: none !important;
+  }
+
+  #userCardContainer {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .user-pill-card {
+    padding: 0.12rem !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .left-sidebar #navCurrentUserPill .avatar-ring {
+    width: 30px !important;
+    height: 30px !important;
+    padding: 1.5px !important;
+  }
+
+  .left-sidebar #navCurrentUserPill .avatar-img {
+    width: 27px !important;
+    height: 27px !important;
+  }
+
+  .user-pill-card .user-pill-info,
+  .user-pill-card i,
+  .user-pill-card svg {
+    display: none !important;
+  }
+
+  .user-account-popover {
+    left: auto;
+    right: 0;
+    bottom: calc(100% + 14px);
+  }
+
+  /* Minichat on Small Screens (< 768px): Dark Gray Circular Button (matching @Button_mess.png) */
+  .mini-chat-widget:not(.is-open) {
+    bottom: 74px !important;
+    right: 16px !important;
+    left: auto !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    padding: 0 !important;
+    background: #262626 !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.2s ease !important;
+  }
+
+  .mini-chat-widget:not(.is-open):hover {
+    background: #2f2f2f !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    transform: scale(1.06) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 12px rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .mini-chat-widget:not(.is-open):active {
+    background: #222222 !important;
+    transform: scale(0.95) !important;
+  }
+
+  .mini-chat-widget:not(.is-open) .mini-chat-header {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .mini-chat-widget:not(.is-open) .mini-chat-header-main {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .mini-chat-widget:not(.is-open) .mini-chat-avatar-wrap,
+  .mini-chat-widget:not(.is-open) .mini-chat-title,
+  .mini-chat-widget:not(.is-open) .mini-chat-header-actions {
+    display: none !important;
+  }
+
+  .mini-chat-widget:not(.is-open) .mini-chat-fab-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    color: #ffffff !important;
+  }
+
+  .mini-chat-widget:not(.is-open) .mini-chat-fab-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  /* Red circular unread message badge on mobile matching @Button_mess.png */
+  .mini-chat-widget:not(.is-open) #miniChatBadge:not([data-count="0"]):not(.is-hidden):not(:empty) {
+    position: absolute !important;
+    top: -3px !important;
+    right: -3px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    padding: 0 3px !important;
+    border-radius: 50% !important;
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    font-size: 0.65rem !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    border: 2px solid #181818 !important;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.6) !important;
+    z-index: 10 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Minichat Open State on Mobile: Smooth Floating Card */
+  .mini-chat-widget.is-open {
+    bottom: 72px !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: 400px !important;
+    margin: 0 auto !important;
+    height: 480px !important;
+    max-height: calc(100vh - 140px) !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background: #181818 !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .mini-chat-widget.is-open .mini-chat-header {
+    padding: 0.65rem 0.95rem !important;
+    background: #262626 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 20px 20px 0 0 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+
+  .mini-chat-widget.is-open .mini-chat-fab-icon {
+    display: none !important;
+  }
+
+  .mini-chat-widget.is-open .mini-chat-body {
+    height: calc(100% - 50px) !important;
+    border-radius: 0 0 20px 20px !important;
+  }
+
+  /* Mobile Chat Split View */
+  #viewMessages {
+    height: calc(100vh - 9.5rem) !important;
+    max-height: calc(100vh - 9.5rem) !important;
+    min-height: 440px !important;
+    overflow: hidden !important;
+  }
+
+  .chat-split-card {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+
+  .chat-split-card .chat-active-pane {
+    display: none !important;
+  }
+
+  .chat-split-card.mobile-chat-open .chat-conv-pane {
+    display: none !important;
+  }
+
+  .chat-split-card.mobile-chat-open .chat-active-pane {
+    display: flex !important;
+  }
+
+  .chat-mobile-back {
+    display: inline-flex !important;
+  }
+
+  /* Responsive Settings & Profile */
+  .settings-grid-form,
+  .password-grid-form {
+    grid-template-columns: 1fr !important;
+  }
+
+  .settings-col-span-2 {
+    grid-column: span 1 !important;
+  }
+
+  .profile-info-body {
+    padding: 0 1.15rem 1.35rem !important;
+  }
+
+  /* Compact Narrow-Viewport Safeguards (Prevent Structure Breakage at Minimum Width) */
+  .feed-header {
+    flex-wrap: wrap !important;
+    gap: 0.55rem !important;
+  }
+
+  .feed-filters {
+    flex-wrap: wrap !important;
+    gap: 0.35rem !important;
+  }
+
+  .filter-pill {
+    padding: 0.4rem 0.75rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .profile-avatar-row {
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+  }
+
+  .profile-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .profile-stats-bar {
+    gap: 0.45rem !important;
+  }
+
+  .profile-stat-box {
+    padding: 0.65rem 0.35rem !important;
+  }
+
+  .profile-tabs-bar {
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+
+  .profile-tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .profile-tab-btn {
+    flex: 1 0 auto !important;
+    justify-content: center !important;
+    padding: 0.8rem 0.75rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  .chat-active-header {
+    padding: 0.65rem 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .chat-active-header > div:first-child {
+    min-width: 0 !important;
+    flex: 1 1 0% !important;
+  }
+
+  .chat-active-header > div:last-child {
+    flex-shrink: 0 !important;
+    gap: 0.3rem !important;
+  }
+
+  #chatSendForm input,
+  #miniChatSendForm input {
+    min-width: 0 !important;
+    flex: 1 1 0% !important;
+  }
+
+  #chatSendForm button,
+  #chatSendForm label,
+  #miniChatSendForm button,
+  #miniChatSendForm label {
+    flex-shrink: 0 !important;
+  }
+
+  .notifications-flyout-drawer {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100vw !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   VERTICAL COMPACT SAFEGUARD FOR DESKTOP / TABLET SIDEBAR (>= 768px)
+   Ensures shrinking window height never clips bottom navigation icons
+   or the right side of the user account popover
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .left-sidebar {
+    min-height: 0;
+    overflow: visible !important;
+  }
+
+  .sidebar-nav-menu {
+    min-height: 0;
+    overflow: visible !important;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 760px) {
+  .left-sidebar {
+    gap: 0.55rem !important;
+  }
+
+  .sidebar-nav-menu {
+    gap: 0.2rem !important;
+  }
+
+  .left-sidebar .nav-item,
+  .app-layout.sidebar-collapsed .nav-item {
+    height: 40px !important;
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+  }
+
+  .left-sidebar #quickPostBtn {
+    height: 40px !important;
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 0: MINIMUM WIDTH FLOOR & ULTRA-COMPACT WINDOW SAFEGUARD (<= 520px)
+   Ensures dragging the browser or app window to its narrowest horizontal
+   limit never breaks cards, toolbars, modals, or navigation bars.
+   -------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .mobile-top-bar {
+    padding: 0.45rem 0.55rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .mobile-top-bar > div:last-child {
+    gap: 0.35rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  #mobileQuickLogoutBtn {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+
+  #mobileQuickLogoutBtn span {
+    display: none !important;
+  }
+
+  .left-sidebar,
+  .app-layout.sidebar-collapsed .left-sidebar {
+    padding: 0.2rem 0.2rem !important;
+    gap: 1px !important;
+    height: 56px !important;
+  }
+
+  .sidebar-nav-menu,
+  .app-layout.sidebar-collapsed .sidebar-nav-menu {
+    gap: 1px !important;
+  }
+
+  .left-sidebar .nav-item,
+  .app-layout.sidebar-collapsed .left-sidebar .nav-item,
+  .app-layout.sidebar-collapsed .nav-item {
+    height: 38px !important;
+    padding: 0.25rem 0.05rem !important;
+    border-radius: 9px !important;
+  }
+
+  .left-sidebar .nav-item i,
+  .left-sidebar .nav-item svg,
+  .app-layout.sidebar-collapsed .nav-item i,
+  .app-layout.sidebar-collapsed .nav-item svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  .left-sidebar #navCurrentUserPill .avatar-ring {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 1.5px !important;
+  }
+
+  .left-sidebar #navCurrentUserPill .avatar-img {
+    width: 25px !important;
+    height: 25px !important;
+  }
+
+  .auth-container {
+    padding: 0.85rem !important;
+  }
+
+  .auth-form-panel {
+    padding: 1.5rem 1.15rem !important;
+  }
+
+  #signupForm > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .create-dropzone-body {
+    padding: 2.25rem 1rem !important;
+    margin: 0.85rem !important;
+  }
+
+  .composer-card {
+    padding: 0.9rem !important;
+  }
+
+  .composer-card .btn-ghost {
+    padding: 0.38rem 0.55rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .composer-card #publishPostBtn {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  .ig-action-bar {
+    padding: 0.4rem 0.65rem 0.25rem !important;
+  }
+
+  .ig-action-left {
+    gap: 0.15rem !important;
+  }
+
+  .search-header-bar {
+    padding: 0.9rem !important;
+  }
+
+  .search-filter-chips {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding-bottom: 0.2rem;
+    scrollbar-width: none;
+  }
+
+  .search-filter-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .search-chip {
+    flex-shrink: 0;
+  }
+
+  .scroll-top-fab {
+    bottom: 132px !important;
+    right: 18px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+

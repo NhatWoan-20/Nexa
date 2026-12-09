@@ -1,0 +1,527 @@
+/* ==========================================================================
+   RESPONSIVE LAYOUT GRID & COLLAPSIBLE LEFT SIDEBAR
+   ========================================================================== */
+.mobile-top-bar {
+  display: none;
+}
+
+.chat-mobile-back {
+  display: none !important;
+}
+
+.app-layout {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr) 330px;
+  align-items: start;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  min-height: 100vh;
+  box-sizing: border-box;
+  transition: grid-template-columns 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-layout.sidebar-collapsed {
+  grid-template-columns: 80px minmax(0, 1fr) 330px;
+}
+
+/* ==========================================================================
+   CENTER MAIN VIEWPORT & STABLE FIXED-WIDTH FEED SYSTEM
+   ========================================================================== */
+.main-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  width: 100%;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Reserve a dedicated 52px sticky left lane whenever the back button is visible
+   so the sticky button never overlaps any tab's content cards or video frames */
+.main-content.has-back-btn {
+  padding-left: 52px;
+}
+
+/* Sticky Back Button — anchored inside the dedicated 52px left gutter of .main-content
+   so it stays fixed at top: 14px during vertical scroll and never overlaps page content */
+.center-back-btn {
+  position: sticky;
+  top: 14px;
+  align-self: flex-start;
+  margin-left: -52px;
+  margin-bottom: calc(-40px - 1.35rem);
+  z-index: 260;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme="light"] .center-back-btn {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(82, 59, 224, 0.22);
+  color: #0f172a;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+.center-back-btn:hover {
+  background: var(--surface-elevated);
+  border-color: var(--border-focus);
+  transform: scale(1.05);
+}
+
+[data-theme="light"] .center-back-btn:hover {
+  background: #ffffff;
+  border-color: var(--border-focus);
+}
+
+.center-back-btn:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 767px) {
+  .main-content.has-back-btn {
+    padding-left: 44px;
+  }
+
+  .center-back-btn {
+    top: 64px;
+    width: 36px;
+    height: 36px;
+    margin-left: -44px;
+    margin-bottom: calc(-36px - 1.35rem);
+  }
+}
+
+#viewFeed,
+#viewProfile,
+#viewNotifications,
+#viewSettings {
+  width: 100%;
+  max-width: var(--feed-width, 630px);
+  margin: 0 auto;
+  box-sizing: border-box;
+  transition: max-width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#postsStream,
+#profilePostsContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.ig-post-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stories-bar-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#viewSearch {
+  width: 100%;
+  max-width: var(--search-width, 780px);
+  margin: 0 auto;
+  box-sizing: border-box;
+  transition: max-width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#viewMessages {
+  width: 100%;
+  max-width: var(--chat-width, 1040px);
+  margin: 0 auto;
+  box-sizing: border-box;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 520px;
+  max-height: calc(100vh - 2.5rem);
+}
+
+/* Give #viewMessages full center width when active by hiding right sidebar on medium-wide screens */
+@media (min-width: 1160px) and (max-width: 1519px) {
+  body[data-active-tab="messages"] .right-sidebar {
+    display: none !important;
+  }
+  body[data-active-tab="messages"] .app-layout {
+    grid-template-columns: 245px minmax(0, 1fr) !important;
+  }
+  body[data-active-tab="messages"] .app-layout.sidebar-collapsed {
+    grid-template-columns: 80px minmax(0, 1fr) !important;
+  }
+}
+
+.chat-conv-pane,
+.chat-active-pane {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   REELS THEATER VIEWPORT: HIDE RIGHT SIDEBAR & EXPAND MAIN COLUMN
+   ========================================================================== */
+body[data-active-tab="reels"] .right-sidebar {
+  display: none !important;
+}
+
+@media (min-width: 1160px) {
+  body[data-active-tab="reels"] .app-layout {
+    grid-template-columns: 255px minmax(0, 1fr) !important;
+    max-width: 1560px;
+  }
+  body[data-active-tab="reels"] .app-layout.sidebar-collapsed {
+    grid-template-columns: 80px minmax(0, 1fr) !important;
+  }
+}
+
+#viewReels {
+  width: 100%;
+  margin: -0.6rem auto;
+  padding: 0 !important;
+  min-height: calc(100vh - 1.3rem) !important;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.left-sidebar {
+  position: sticky;
+  top: 1.25rem;
+  align-self: start;
+  height: calc(100vh - 2.5rem);
+  max-height: calc(100vh - 2.5rem);
+  overflow: visible !important;
+  transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), padding 0.25s ease;
+}
+
+.left-sidebar .sidebar-header-row,
+.left-sidebar #quickPostBtn,
+.left-sidebar #userCardContainer {
+  flex-shrink: 0;
+}
+
+.left-sidebar #userCardContainer {
+  margin-top: auto;
+  position: relative;
+  overflow: visible !important;
+}
+
+.right-sidebar {
+  position: sticky;
+  top: 1.25rem;
+  align-self: start;
+  height: calc(100vh - 2.5rem);
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.right-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar-toggle-btn:hover {
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  background: var(--brand-subtle);
+  transform: scale(1.04);
+}
+
+/* Collapsed Left Sidebar States */
+.app-layout.sidebar-collapsed .sidebar-brand-text,
+.app-layout.sidebar-collapsed .nav-label {
+  display: none !important;
+}
+
+.app-layout.sidebar-collapsed .sidebar-header-row {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0 !important;
+}
+
+.app-layout.sidebar-collapsed .nav-item {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  border-radius: 14px;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+}
+
+.app-layout.sidebar-collapsed .nav-item * {
+  pointer-events: none; /* Prevents inner icon hover boundary jitter */
+}
+
+.app-layout.sidebar-collapsed .nav-item:hover {
+  transform: none; /* Crucial: removes hover translation to prevent jitter/flicker */
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-hairline);
+}
+
+.app-layout.sidebar-collapsed .nav-item:hover i,
+.app-layout.sidebar-collapsed .nav-item:hover svg {
+  transform: scale(1.14);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-layout.sidebar-collapsed .nav-item::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-popover);
+  transition: opacity 0.18s ease;
+  z-index: 500;
+}
+
+.app-layout.sidebar-collapsed .nav-item:hover::after {
+  opacity: 1;
+}
+
+.app-layout.sidebar-collapsed .nav-item::before {
+  content: '';
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent var(--border-subtle) transparent transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  z-index: 501;
+}
+
+.app-layout.sidebar-collapsed .nav-item:hover::before {
+  opacity: 1;
+}
+
+.app-layout.sidebar-collapsed .nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  padding: 1px 5px !important;
+  font-size: 0.62rem !important;
+  pointer-events: none;
+}
+
+.app-layout.sidebar-collapsed #quickPostBtn {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  border-radius: 14px;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+}
+
+.app-layout.sidebar-collapsed #quickPostBtn * {
+  pointer-events: none;
+}
+
+.app-layout.sidebar-collapsed #quickPostBtn:hover {
+  transform: none;
+}
+
+.app-layout.sidebar-collapsed #quickPostBtn:hover i,
+.app-layout.sidebar-collapsed #quickPostBtn:hover svg {
+  transform: scale(1.14);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-layout.sidebar-collapsed #quickPostBtn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-popover);
+  transition: opacity 0.18s ease;
+  z-index: 500;
+}
+
+.app-layout.sidebar-collapsed #quickPostBtn:hover::after {
+  opacity: 1;
+}
+
+.app-layout.sidebar-collapsed #quickPostBtn::before {
+  content: '';
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent var(--border-subtle) transparent transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  z-index: 501;
+}
+
+.app-layout.sidebar-collapsed #quickPostBtn:hover::before {
+  opacity: 1;
+}
+
+.app-layout.sidebar-collapsed .user-pill-card {
+  flex-direction: column;
+  padding: 0.55rem 0.35rem !important;
+  gap: 0.5rem !important;
+}
+
+.app-layout.sidebar-collapsed #navCurrentUserPill {
+  justify-content: center;
+}
+
+/* ==========================================================================
+   BOTTOM-LEFT USER ACCOUNT & QUICK LOGOUT POPOVER
+   ========================================================================== */
+.user-account-popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  width: 260px;
+  min-width: 250px;
+  max-width: calc(100vw - 24px);
+  display: none;
+  flex-direction: column !important;
+  background: var(--surface-elevated);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-popover);
+  z-index: 500;
+  animation: popoverSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.app-layout.sidebar-collapsed .user-account-popover {
+  left: 0;
+  bottom: calc(100% + 14px);
+  width: 260px;
+}
+
+.user-account-popover > * {
+  width: 100% !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@keyframes popoverSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.popover-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  padding: 0.62rem 0.78rem;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.popover-menu-item:hover {
+  background: var(--brand-subtle);
+  transform: translateX(3px);
+}
+
+.popover-logout-btn {
+  color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.popover-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+}
+
+.user-pill-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-pill-card:hover {
+  border-color: var(--border-subtle);
+}
+
