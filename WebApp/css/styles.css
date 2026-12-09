@@ -1,0 +1,31 @@
+/**
+ * ============================================================================
+ * Nexa — Modular Design System Entry Point
+ * Youthful Gradient & Glassmorphism Edition
+ * ============================================================================
+ *
+ * Directory Structure:
+ *   css/base/tokens.css              — Theme variables, reset, mesh background, glass surfaces
+ *   css/components/auth.css          — Split-screen login & registration experience
+ *   css/base/utilities.css           — Buttons, inputs, avatars, story rings, toasts
+ *   css/layout/app-shell.css         — 3-column layout grid, collapsible left rail, user popover
+ *   css/layout/responsive.css        — Multi-device breakpoints (Stages 0–3) & narrow-window safeguards
+ *   css/components/feed-posts.css    — Instagram post cards, multi-reactions, post detail modal
+ *   css/components/explore-reels.css — Search & Explore grid, user cards, Reels 9:16 vertical player
+ *   css/components/chat-notifications.css — Notifications flyout drawer & Floating Pill Mini-Chat
+ *   css/components/post-composer.css — 3-step Create Post wizard & multi-image carousel slider
+ *   css/components/stories.css       — 3D Story Carousel viewer, audio controls & insights sheet
+ *   css/base/polish-animations.css   — Skeleton shimmer, focus rings, transitions & scroll-to-top FAB
+ */
+
+@import url("./base/tokens.css?v=20261125b");
+@import url("./components/auth.css?v=20261125b");
+@import url("./base/utilities.css?v=20261125b");
+@import url("./layout/app-shell.css?v=20261125b");
+@import url("./layout/responsive.css?v=20261125b");
+@import url("./components/feed-posts.css?v=20261125b");
+@import url("./components/explore-reels.css?v=20261125b");
+@import url("./components/chat-notifications.css?v=20261125b");
+@import url("./components/post-composer.css?v=20261125b");
+@import url("./components/stories.css?v=20261125b");
+@import url("./base/polish-animations.css?v=20261125b");

@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ==========================================================================
+     DEEP PURPLE → CORAL DESIGN SYSTEM — VIBRANT TWILIGHT GRADIENT IDENTITY
+     ========================================================================== */
+  /* Canvas & Surfaces */
+  --bg-canvas: #0a0a0f;
+  --bg-subtle: #0f0f16;
+  --surface-card: #14141f;
+  --surface-hover: #1a1a28;
+  --surface-overlay: #1f1f32;
+  --surface-elevated: #24243a;
+
+  /* Structural Hairline Borders */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-focus: #523BE0;
+
+  /* Typography (WCAG AAA Contrast) */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #0a0e17;
+
+  /* Deep Purple → Coral Gradient Spectrum */
+  --brand-purple: #523BE0;          /* Deep Purple — creative, mystical */
+  --brand-primary: #9D4EDD;         /* Violet — energetic, bold */
+  --brand-coral: #C94EAC;           /* Fuchsia — vibrant, passionate */
+  --brand-pink: #D94E7A;            /* Pink — playful, warm */
+  --brand-primary-hover: #7A34CC;
+  --brand-subtle: rgba(82, 59, 224, 0.15);
+  --brand-coral-subtle: rgba(201, 78, 172, 0.15);
+  --brand-indigo: #8B42D9;          /* Deep Violet — trust accent */
+  --brand-emerald: #34d399;
+
+  /* Distinctive Gradients (Deep Purple → Violet → Fuchsia → Pink → Coral) */
+  --grad-primary: linear-gradient(135deg, #523BE0 0%, #9D4EDD 25%, #C94EAC 50%, #D94E7A 75%, #FF7A66 100%);
+  --grad-secondary: linear-gradient(135deg, #523BE0 0%, #9D4EDD 50%, #D94E7A 100%);
+  --grad-warm: linear-gradient(135deg, #523BE0 0%, #C94EAC 50%, #D94E7A 100%);
+  --grad-coral: linear-gradient(135deg, #9D4EDD 0%, #C94EAC 50%, #D94E7A 100%);
+  --grad-emerald: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  --grad-sunset: linear-gradient(135deg, #523BE0 0%, #9D4EDD 20%, #C94EAC 50%, #D94E7A 80%, #FF7A66 100%);
+  --grad-mesh-hero: linear-gradient(135deg, #0a0a0f 0%, #1A0F3A 25%, #3A1A2A 50%, #2A1540 75%, #0f0f16 100%);
+
+  /* Tactile Layered Elevation Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 4px 18px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border-hairline);
+  --shadow-popover: 0 12px 32px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border-subtle);
+  --shadow-glow: 0 4px 28px -2px rgba(82, 59, 224, 0.6);
+  --shadow-glow-orange: 0 4px 28px -2px rgba(157, 78, 221, 0.5);
+  --brand-glow: rgba(82, 59, 224, 0.35);
+  --brand-glow-orange: rgba(157, 78, 221, 0.4);
+
+  /* Radius Hierarchy */
+  --radius-full: 9999px;
+  --radius-xl: 18px;    /* Modals, Floating Flyouts */
+  --radius-lg: 14px;    /* Cards, Media Frames */
+  --radius-md: 10px;    /* Buttons, Form Inputs */
+  --radius-sm: 6px;     /* Badges, Tooltips */
+
+  /* Backward Compatibility Aliases */
+  --bg-primary: var(--bg-canvas);
+  --bg-secondary: var(--bg-subtle);
+  --surface-glass: var(--surface-card);
+  --surface-glass-hover: var(--surface-hover);
+  --border-glass: var(--border-hairline);
+  --border-highlight: var(--border-focus);
+
+  /* Fixed-Base Responsive Layout Tokens */
+  --app-min-width: min(320px, 100%);
+  --feed-width: 630px;
+  --search-width: 780px;
+  --chat-width: 1040px;
+}
+
+/* Wide Viewport Progressive Scaling */
+@media (min-width: 1360px) {
+  :root {
+    --feed-width: 660px;
+    --search-width: 840px;
+  }
+}
+
+@media (min-width: 1520px) {
+  :root {
+    --feed-width: 700px;
+    --search-width: 900px;
+  }
+  .app-layout {
+    max-width: 1560px !important;
+  }
+}
+
+@media (min-width: 1720px) {
+  :root {
+    --feed-width: 740px;
+    --search-width: 960px;
+  }
+  .app-layout {
+    max-width: 1680px !important;
+  }
+}
+
+/* ==========================================================================
+   LIGHT MODE PALETTE (PORCELAIN CANVASES & OPTICAL CONTRAST)
+   ========================================================================== */
+body.theme-light {
+  --bg-canvas: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-hover: #f8fafc;
+  --surface-overlay: #ffffff;
+  --surface-elevated: #ffffff;
+
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-subtle: rgba(15, 23, 42, 0.14);
+  --border-focus: #523BE0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --brand-subtle: rgba(82, 59, 224, 0.08);
+  --shadow-card: 0 2px 10px -1px rgba(15, 23, 42, 0.06), 0 0 0 1px var(--border-hairline);
+  --shadow-popover: 0 10px 28px -4px rgba(15, 23, 42, 0.12), 0 0 0 1px var(--border-subtle);
+  --shadow-glow: 0 4px 14px -2px rgba(82, 59, 224, 0.22);
+
+  --bg-primary: var(--bg-canvas);
+  --bg-secondary: var(--bg-subtle);
+  --surface-glass: var(--surface-card);
+  --surface-glass-hover: var(--surface-hover);
+  --border-glass: var(--border-hairline);
+  --border-highlight: var(--border-focus);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-width: var(--app-min-width);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-width: var(--app-min-width);
+  min-height: 100vh;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#authScreen,
+#mainApp {
+  min-width: var(--app-min-width);
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Quiet, High-Performance Static Ambient Background Vignette */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% -12%, rgba(82, 59, 224, 0.18), transparent 45%),
+              radial-gradient(circle at 100% 100%, rgba(157, 78, 221, 0.12), transparent 40%),
+              radial-gradient(circle at 0% 50%, rgba(217, 78, 122, 0.10), transparent 50%);
+}
+
+body.theme-light .bg-mesh {
+  background: radial-gradient(circle at 50% -12%, rgba(82, 59, 224, 0.1), transparent 45%),
+              radial-gradient(circle at 100% 100%, rgba(157, 78, 221, 0.07), transparent 40%),
+              radial-gradient(circle at 0% 50%, rgba(217, 78, 122, 0.06), transparent 50%);
+}
+
+/* Graceful fallback if .bg-orb elements are rendered in DOM */
+.bg-orb {
+  display: none !important;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Tactile Refined Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 59, 224, 0.8);
+}
+
+/* Tactile Surface Container */
+.glass-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.glass-card-interactive:hover {
+  border-color: var(--border-subtle);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-popover);
+}

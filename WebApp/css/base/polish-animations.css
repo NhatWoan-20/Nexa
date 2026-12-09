@@ -1,0 +1,158 @@
+/* ==========================================================================
+   FRONTEND-DESIGN POLISH: SKELETON SHIMMER, TRANSITIONS, A11Y & FLOATING FAB
+   ========================================================================== */
+
+/* Smooth Tab View Entrance */
+.tab-view:not(.hidden) {
+  animation: tabViewFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tabViewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessible Keyboard Focus Rings */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Post Card Hover Depth & Rendering Optimization */
+.post-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 580px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-popover);
+}
+
+/* Skeleton Shimmer Loader for Feed */
+.skeleton-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(82, 59, 224, 0.12) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerPulse 1.4s infinite linear;
+  border-radius: var(--radius-md);
+}
+
+body.theme-light .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.04) 25%,
+    rgba(82, 59, 224, 0.1) 50%,
+    rgba(15, 23, 42, 0.04) 75%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes shimmerPulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Scroll-to-Top Floating Button */
+.scroll-top-fab {
+  position: fixed;
+  bottom: 84px;
+  right: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--brand-primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.9);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background 0.18s ease;
+}
+
+.scroll-top-fab.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-top-fab:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: var(--brand-primary-hover);
+  box-shadow: 0 6px 18px rgba(82, 59, 224, 0.45);
+}
+
+/* Keyboard Shortcut Hint Badge */
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.42rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  margin-left: auto;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+/* Accessibility: Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton-shimmer {
+    animation: none !important;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  body.theme-light .skeleton-shimmer {
+    background: rgba(15, 23, 42, 0.05);
+  }
+}
+
+
+
+
+
+
