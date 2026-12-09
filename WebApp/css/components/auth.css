@@ -1,0 +1,164 @@
+/* ==========================================================================
+   MODERN TACTILE & BESPOKE IRIS AUTH EXPERIENCE (LOGIN & SIGNUP)
+   ========================================================================== */
+.auth-screen-backdrop {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.auth-split-shell {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-popover), 0 20px 50px -10px rgba(0, 0, 0, 0.55);
+}
+
+.auth-hero-panel {
+  background: linear-gradient(145deg, #131926 0%, #1a1e30 50%, #10141e 100%);
+  padding: 2.75rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--border-hairline);
+}
+
+.auth-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: rgba(82, 59, 224, 0.12);
+  border: 1px solid rgba(82, 59, 224, 0.25);
+  color: #c7d2fe;
+  font-size: 0.78rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.auth-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin: 1.6rem 0;
+}
+
+.auth-feature-pill {
+  background: rgba(11, 14, 20, 0.45);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.auth-feature-pill:hover {
+  border-color: var(--border-subtle);
+  transform: translateY(-1px);
+}
+
+.auth-demo-box {
+  background: rgba(11, 14, 20, 0.45);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.15rem;
+  position: relative;
+  z-index: 2;
+}
+
+.demo-user-chip {
+  background: var(--surface-hover);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: var(--radius-full);
+  padding: 0.4rem 0.82rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.demo-user-chip:hover {
+  background: var(--brand-subtle);
+  border-color: var(--brand-primary);
+  transform: translateY(-1px);
+}
+
+.auth-form-panel {
+  padding: 2.5rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--surface-card);
+}
+
+body.theme-light .auth-form-panel {
+  background: #ffffff;
+}
+
+.auth-mode-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  background: var(--surface-hover);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-hairline);
+}
+
+@media (max-width: 920px) {
+  .auth-split-shell {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+  }
+  .auth-hero-panel {
+    padding: 2rem;
+  }
+  .auth-form-panel {
+    padding: 2rem;
+  }
+}
+
+/* Narrow phones: keep feature pills & form inside the viewport */
+.auth-split-shell > * { min-width: 0; }
+.auth-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.auth-feature-pill { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  .auth-screen-backdrop {
+    padding: 0.75rem;
+  }
+  .auth-split-shell {
+    border-radius: 22px;
+  }
+  .auth-hero-panel,
+  .auth-form-panel {
+    padding: 1.35rem 1.15rem;
+  }
+  .auth-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    margin: 1.1rem 0;
+  }
+}
+
