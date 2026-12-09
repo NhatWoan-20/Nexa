@@ -1,0 +1,32 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 5179,
+    "defaultFeedLimit": 120,
+    "maxUploadSizeMb": 250,
+    "corsOrigin": "http://127.0.0.1:5179",
+    "authTokenTtlSeconds": 604800
+  },
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "nexa",
+    "password": "SET_ME",
+    "database": "nexa_db",
+    "connectionLimit": 25,
+    "charset": "utf8mb4"
+  },
+  "redis": {
+    "host": "127.0.0.1",
+    "port": 6379,
+    "password": "",
+    "db": 0,
+    "keyPrefix": "nexa:",
+    "bundleTtlSeconds": 30,
+    "pageTtlSeconds": 60
+  },
+  "scaleTarget": {
+    "targetUsers": 100,
+    "targetVideos": 10000
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "nexa-mysql-redis-server",
+  "version": "2.0.0",
+  "description": "Nexa High-Scale MySQL 8.0 + Redis Backend API Server (100+ Users & 10,000+ Videos)",
+  "main": "api-server.js",
+  "scripts": {
+    "start": "node api-server.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.5",
+    "redis": "^4.7.0"
+  }
+}
